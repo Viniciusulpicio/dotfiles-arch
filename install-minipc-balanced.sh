@@ -34,7 +34,6 @@ APPS_AUR=(
     "windsurf-bin" "antigravity" "gemini-cli-bin"
     "gnome-shell-extension-tiling-assistant" 
     "gnome-shell-extension-clipboard-indicator"
-    "gnome-shell-extension-pop-shell-git"
 )
 for pkg in "${APPS_AUR[@]}"; do
     yay -S --needed --noconfirm "$pkg" 2>/dev/null || echo "⚠️ Falha AUR: $pkg"

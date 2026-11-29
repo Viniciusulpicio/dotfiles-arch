@@ -1,0 +1,12 @@
+#!/bin/bash
+if [ -x "/usr/bin/recomplauncher" ]; then
+    exec /usr/bin/recomplauncher "$@"
+elif [ -x "$HOME/Applications/RecompLauncher.AppImage" ]; then
+    exec "$HOME/Applications/RecompLauncher.AppImage" "$@"
+else
+    mkdir -p "$HOME/Applications"
+    echo "Baixando RecompLauncher..."
+    curl -sL "https://github.com/elripalda/RecompLauncher/releases/download/v0.90.0-beta.70/RecompLauncher_0.90.0-beta.70_amd64.AppImage" -o "$HOME/Applications/RecompLauncher.AppImage"
+    chmod +x "$HOME/Applications/RecompLauncher.AppImage"
+    exec "$HOME/Applications/RecompLauncher.AppImage" "$@"
+fi

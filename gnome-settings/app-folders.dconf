@@ -22,7 +22,7 @@ name='suse-yast.directory'
 translate=true
 
 [folders/b51017c7-5a3a-4de7-9875-0f939e72be73]
-apps=['Counter-Strike 2.desktop', 'curseforge.desktop', 'Arena Breakout Infinite.desktop', 'DayZ.desktop', 'PEAK.desktop', 'RV There Yet.desktop', 'sklauncher.desktop', 'The Witcher 3 Wild Hunt.desktop', 'bvnc.desktop', 'heroic.desktop', 'hydra.desktop', 'UNO.desktop', 'Raft.desktop', "Liar's Bar.desktop", 'Grand Theft Auto V Enhanced.desktop', 'FPS Chess.desktop', 'steam.desktop']
+apps=['Counter-Strike 2.desktop', 'curseforge.desktop', 'Arena Breakout Infinite.desktop', 'DayZ.desktop', 'PEAK.desktop', 'RV There Yet.desktop', 'sklauncher.desktop', 'The Witcher 3 Wild Hunt.desktop', 'bvnc.desktop', 'heroic.desktop', 'hydra.desktop', 'UNO.desktop', 'Raft.desktop', "Liar's Bar.desktop", 'Grand Theft Auto V Enhanced.desktop', 'FPS Chess.desktop', 'steam.desktop', 'recomplauncher.desktop']
 name='Jogos'
 translate=false
 

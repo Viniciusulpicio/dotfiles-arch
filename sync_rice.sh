@@ -239,12 +239,21 @@ if command -v dconf &>/dev/null; then
 fi
 
 if [ -f "$SCRIPT_DIR/pkg-lists/gnome_extensions_enabled.txt" ] && command -v gnome-extensions &>/dev/null; then
+    gnome-extensions disable tiling-assistant@leleat-on-github 2>/dev/null || true
+    gnome-extensions disable display-brightness-ddcutil@themightydeity.github.com 2>/dev/null || true
     while read -r ext; do
         [[ -z "$ext" || "$ext" =~ ^# ]] && continue
         gnome-extensions enable "$ext" 2>/dev/null || true
     done < "$SCRIPT_DIR/pkg-lists/gnome_extensions_enabled.txt"
     echo "  ✓ Extensões do GNOME (incluindo AppIndicator) ativadas."
 fi
+
+rm -rf "$TARGET_HOME/.local/share/gnome-shell/extensions/display-brightness-ddcutil@themightydeity.github.com" \
+       "$TARGET_HOME/.config/display-brightness.json" \
+       "$TARGET_HOME/.local/bin/monitor-brightness-sync.sh" \
+       "$TARGET_HOME/.config/systemd/user/monitor-brightness-sync.service" \
+       "$TARGET_HOME/.config/systemd/user/default.target.wants/monitor-brightness-sync.service" \
+       "$TARGET_HOME/.local/share/gnome-shell/brightnesses" 2>/dev/null || true
 
 mkdir -p "$TARGET_HOME/GoogleDrive" "$TARGET_HOME/DriveUnimar" "$TARGET_HOME/temp"
 rm -f "$TARGET_HOME/.local/bin/dev-sync" "$TARGET_HOME/.local/bin/dev-push" "$TARGET_HOME/.local/bin/dev-pull" "$TARGET_HOME/.config/rclone/dev-filter.txt" 2>/dev/null || true

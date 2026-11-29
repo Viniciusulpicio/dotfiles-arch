@@ -27,7 +27,6 @@ status-icons@gnome-shell-extensions.gcampax.github.com
 system-monitor@gnome-shell-extensions.gcampax.github.com
 tiling-assistant@leleat-on-github
 user-theme@gnome-shell-extensions.gcampax.github.com
-Vitals@CoreCoding.com
 wifi-hotspot-quick-settings@aryan10.github.io
 window-list@gnome-shell-extensions.gcampax.github.com
 windowsNavigator@gnome-shell-extensions.gcampax.github.com

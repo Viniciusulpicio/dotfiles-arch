@@ -5,7 +5,6 @@ auto-move-windows@gnome-shell-extensions.gcampax.github.com
 caffeine@patapon.info
 clipboard-history@alexsaveau.dev
 dash2dock-lite@icedman.github.com
-display-brightness-ddcutil@themightydeity.github.com
 gsconnect@andyholmes.github.io
 just-perfection-desktop@just-perfection
 light-style@gnome-shell-extensions.gcampax.github.com
@@ -16,7 +15,6 @@ quick-settings-audio-panel@rayzeq.github.io
 search-light@icedman.github.com
 status-icons@gnome-shell-extensions.gcampax.github.com
 system-monitor@gnome-shell-extensions.gcampax.github.com
-tiling-assistant@leleat-on-github
 user-theme@gnome-shell-extensions.gcampax.github.com
 windowsNavigator@gnome-shell-extensions.gcampax.github.com
 workspace-indicator@gnome-shell-extensions.gcampax.github.com

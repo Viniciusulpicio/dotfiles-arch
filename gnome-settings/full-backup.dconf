@@ -1,22 +1,13 @@
-[apps/seahorse/listing]
-keyrings-selected=['secret-service:///org/freedesktop/secrets/collection/login']
-
-[apps/seahorse/windows/key-manager]
-height=369
-width=768
-
-[com/github/johnfactotum/Foliate/window]
-default-height=416
-default-width=768
-
 [com/github/ztefn/haguichi/ui]
 height=1048
 width=960
 
 [com/mattjakeman/ExtensionManager]
-height=416
-is-maximized=false
-width=768
+height=751
+width=1536
+
+[desktop/ibus/general/hotkey]
+trigger=['Zenkaku_Hankaku', 'Alt+Kanji', 'Alt+grave', 'Hangul', 'Alt+Release+Alt_R']
 
 [org/freedesktop/tracker/miner/files]
 ignored-directories=['po', 'CVS', 'core-dumps', 'lost+found', 'DriveUnimar', 'GoogleDrive']
@@ -27,9 +18,9 @@ index-single-directories=['/home/vinicius']
 first-run=false
 
 [org/gnome/Console]
-font-scale=0.90000000000000002
+font-scale=0.80000000000000004
 last-window-fullscreen=false
-last-window-maximised=false
+last-window-maximised=true
 
 [org/gnome/Extensions]
 window-maximized=false
@@ -43,7 +34,6 @@ is-maximized=false
 
 [org/gnome/TextEditor]
 last-save-directory='file:///home/vinicius/Downloads'
-style-variant='light'
 
 [org/gnome/Weather]
 locations=[<(uint32 2, <('São Paulo', 'SBMT', true, [(-0.41044326824509736, -0.8139052020289248)], [(-0.41073414481823473, -0.81361432545578749)])>)>]
@@ -53,15 +43,16 @@ window-maximized=false
 active-chart='rings'
 is-maximized=false
 
-[org/gnome/calendar]
-active-view='month'
+[org/gnome/calculator]
+base=10
+button-mode='basic'
+source-units=['degree']
+target-units=['radian']
+unit-category='angle'
 window-maximized=false
 
 [org/gnome/control-center]
-last-panel='power'
-
-[org/gnome/desktop/a11y/applications]
-screen-magnifier-enabled=false
+last-panel='display'
 
 [org/gnome/desktop/a11y/magnifier]
 cross-hairs-length=58
@@ -90,7 +81,7 @@ name='suse-yast.directory'
 translate=true
 
 [org/gnome/desktop/app-folders/folders/b51017c7-5a3a-4de7-9875-0f939e72be73]
-apps=['Counter-Strike 2.desktop', 'curseforge.desktop', 'Arena Breakout Infinite.desktop', 'DayZ.desktop', 'PEAK.desktop', 'RV There Yet.desktop', 'sklauncher.desktop', 'The Witcher 3 Wild Hunt.desktop', 'bvnc.desktop', 'heroic.desktop', 'hydra.desktop', 'UNO.desktop', 'Raft.desktop', "Liar's Bar.desktop", 'Grand Theft Auto V Enhanced.desktop', 'FPS Chess.desktop', 'steam.desktop']
+apps=['Counter-Strike 2.desktop', 'curseforge.desktop', 'Arena Breakout Infinite.desktop', 'DayZ.desktop', 'PEAK.desktop', 'RV There Yet.desktop', 'sklauncher.desktop', 'The Witcher 3 Wild Hunt.desktop', 'bvnc.desktop', 'heroic.desktop', 'hydra.desktop', 'UNO.desktop', 'Raft.desktop', "Liar's Bar.desktop", 'Grand Theft Auto V Enhanced.desktop', 'FPS Chess.desktop', 'steam.desktop', 'recomplauncher.desktop']
 name='Jogos'
 translate=false
 
@@ -105,9 +96,6 @@ picture-uri='file:///home/vinicius/.cache/current_wallpaper_fixed.png'
 picture-uri-dark='file:///home/vinicius/.cache/current_wallpaper_fixed.png'
 primary-color='#000000000000'
 secondary-color='#000000000000'
-
-[org/gnome/desktop/break-reminders]
-selected-breaks=@as []
 
 [org/gnome/desktop/break-reminders/eyesight]
 play-sound=true
@@ -133,12 +121,10 @@ clock-show-seconds=false
 clock-show-weekday=false
 color-scheme='prefer-dark'
 enable-animations=true
-show-battery-percentage=false
-text-scaling-factor=1.0
-toolkit-accessibility=false
+gtk-theme='Adwaita'
 
 [org/gnome/desktop/notifications]
-application-children=['firefox', 'org-gnome-console', 'gnome-power-panel', 'discord', 'gnome-about-panel', 'org-gnome-tweaks', 'google-chrome', 'com-obsproject-studio', 'steam', 'org-gnome-nautilus', 'org-gnome-baobab', 'org-gnome-showtime', 'spotify', 'org-gnome-characters', 'org-gnome-software', 'heroic', 'org-manjaro-pamac-manager', 'gnome-datetime-panel', 'org-gnome-extensions', 'vesktop', 'antigravity', 'org-gnome-settings', 'org-gnome-shell-extensions-gsconnect', 'codeblocks', 'libreoffice-startcenter', 'libreoffice-calc', 'constructor-virtual-circuitos', 'xdg-desktop-portal-gnome', 'code', 'com-mattjakeman-extensionmanager', 'org-gnome-goa-daemon', 'gnome-printers-panel']
+application-children=['org-gnome-console', 'google-chrome', 'org-gnome-software', 'code', 'discord', 'org-gnome-nautilus', 'steam', 'com-mattjakeman-extensionmanager', 'heroic', 'gnome-about-panel']
 show-banners=false
 show-in-lock-screen=false
 
@@ -157,9 +143,6 @@ application-id='com.mattjakeman.ExtensionManager.desktop'
 [org/gnome/desktop/notifications/application/com-obsproject-studio]
 application-id='com.obsproject.Studio.desktop'
 
-[org/gnome/desktop/notifications/application/constructor-virtual-circuitos]
-application-id='constructor-virtual-circuitos.desktop'
-
 [org/gnome/desktop/notifications/application/discord]
 application-id='discord.desktop'
 
@@ -175,20 +158,11 @@ application-id='gnome-datetime-panel.desktop'
 [org/gnome/desktop/notifications/application/gnome-power-panel]
 application-id='gnome-power-panel.desktop'
 
-[org/gnome/desktop/notifications/application/gnome-printers-panel]
-application-id='gnome-printers-panel.desktop'
-
 [org/gnome/desktop/notifications/application/google-chrome]
 application-id='google-chrome.desktop'
 
 [org/gnome/desktop/notifications/application/heroic]
 application-id='heroic.desktop'
-
-[org/gnome/desktop/notifications/application/libreoffice-calc]
-application-id='libreoffice-calc.desktop'
-
-[org/gnome/desktop/notifications/application/libreoffice-startcenter]
-application-id='libreoffice-startcenter.desktop'
 
 [org/gnome/desktop/notifications/application/org-gnome-baobab]
 application-id='org.gnome.baobab.desktop'
@@ -201,9 +175,6 @@ application-id='org.gnome.Console.desktop'
 
 [org/gnome/desktop/notifications/application/org-gnome-extensions]
 application-id='org.gnome.Extensions.desktop'
-
-[org/gnome/desktop/notifications/application/org-gnome-goa-daemon]
-application-id='org.gnome.goa-daemon.desktop'
 
 [org/gnome/desktop/notifications/application/org-gnome-nautilus]
 application-id='org.gnome.Nautilus.desktop'
@@ -235,9 +206,6 @@ application-id='steam.desktop'
 [org/gnome/desktop/notifications/application/vesktop]
 application-id='vesktop.desktop'
 
-[org/gnome/desktop/notifications/application/xdg-desktop-portal-gnome]
-application-id='xdg-desktop-portal-gnome.desktop'
-
 [org/gnome/desktop/peripherals/mouse]
 accel-profile='flat'
 speed=-0.4695652173913043
@@ -268,8 +236,8 @@ theme-name='__custom'
 
 [org/gnome/desktop/wm/keybindings]
 move-to-monitor-down=@as []
-move-to-monitor-left=@as []
-move-to-monitor-right=@as []
+move-to-monitor-left=['<Super><Shift>Left']
+move-to-monitor-right=['<Super><Shift>Right']
 move-to-monitor-up=@as []
 move-to-workspace-1=@as []
 move-to-workspace-left=['<Shift><Super>Page_Down']
@@ -291,11 +259,6 @@ is-maximized=false
 migrated=true
 
 [org/gnome/gitlab/somas/Apostrophe]
-preview-active=true
-preview-mode='full-width'
-preview-security='always-restricted'
-spellcheck=false
-toolbar-active=true
 
 [org/gnome/gnome-system-monitor]
 current-tab='resources'
@@ -310,7 +273,6 @@ col-26-width=0
 [org/gnome/mutter]
 dynamic-workspaces=false
 edge-tiling=false
-experimental-features=['scale-monitor-framebuffer', 'xwayland-native-scaling']
 
 [org/gnome/nautilus/icon-view]
 default-zoom-level='small-plus'
@@ -323,12 +285,12 @@ default-zoom-level='small'
 [org/gnome/nautilus/preferences]
 default-folder-viewer='icon-view'
 migrated-gtk-settings=true
+show-image-thumbnails='local-only'
 
 [org/gnome/nautilus/window-state]
 maximized=false
 
 [org/gnome/papers]
-document-directory=@ms '/home/vinicius/BCC/POO'
 night-mode=false
 
 [org/gnome/papers/default]
@@ -346,37 +308,29 @@ show-sidebar=false
 sidebar-page='thumbnails'
 sizing-mode='free'
 text-color='blue'
-window-maximized=true
-zoom=1.5946638086432927
-
-[org/gnome/papers/previewer]
+window-maximized=false
+zoom=0.48512251517265498
 
 [org/gnome/portal/filechooser/antigravity]
 last-folder-path='/home/vinicius/temp/ADJ-WWW'
 
 [org/gnome/portal/filechooser/code]
-last-folder-path='/home/vinicius/temp/graduacao-bcc/termo-02/poo-php'
+last-folder-path='/home/vinicius/temp/graduacao-bcc/termo-02/poo-php/lista_final_2213125'
 
 [org/gnome/portal/filechooser/com.google.Chrome]
-last-folder-path='/home/vinicius/Downloads'
-
-[org/gnome/portal/filechooser/com.microsoft.VSCode]
-last-folder-path='/home/vinicius/temp/graduacao-bcc/termo-02/poo-php/cafeteria'
+last-folder-path='/home/vinicius/temp/graduacao-bcc/termo-02/sistemas-digitais/trabalho-p2'
 
 [org/gnome/portal/filechooser/curseforge]
 last-folder-path='/home/vinicius/Downloads/drive-download-20251119T004244Z-1-001'
 
-[org/gnome/portal/filechooser/desigma]
-last-folder-path='/home/vinicius/figma'
+[org/gnome/portal/filechooser/discord]
+last-folder-path='/home/vinicius/BCC'
 
 [org/gnome/portal/filechooser/heroic]
 last-folder-path='/home/vinicius/Games/Heroic/rocketleague'
 
 [org/gnome/portal/filechooser/org.gnome.Nautilus]
 last-folder-path='/home/vinicius/Downloads'
-
-[org/gnome/portal/filechooser/org.gnome.Papers]
-last-folder-path='/home/vinicius/BCC/POO'
 
 [org/gnome/portal/filechooser/org.gnome.Settings]
 last-folder-path='/home/vinicius/Downloads'
@@ -396,12 +350,12 @@ night-light-last-coordinates=(-22.213899999999999, -49.945799999999998)
 night-light-schedule-automatic=false
 
 [org/gnome/settings-daemon/plugins/housekeeping]
-donation-reminder-last-shown=int64 1795023086129969
+donation-reminder-last-shown=int64 1795286641497391
 
 [org/gnome/settings-daemon/plugins/media-keys]
 custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8/']
 email=@as []
-home=@as []
+home=['<Super>e']
 screensaver=['<Super>l', '<Super>Escape']
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0]
@@ -425,9 +379,9 @@ command='wlogout'
 name='Wlogout'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4]
-binding='<Super>e'
-command='nautilus --new-window'
-name='Nautilus Nova Janela'
+binding=''
+command='nautilus'
+name='nautilus'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5]
 binding='<Control>F5'
@@ -446,7 +400,7 @@ name='Teclado'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8]
 binding='<Super>n'
-command='sh /home/vinicius/scripts/hudnote.sh'
+command='/home/vinicius/scripts/hudnote.sh'
 name='Bloco de Notas Rápido'
 
 [org/gnome/settings-daemon/plugins/power]
@@ -460,10 +414,10 @@ app-picker-layout=[{'org.gnome.Settings.desktop': <{'position': <0>}>, 'org.gnom
 command-history=['sudo pacman -Syu', 'gnome-terminal', 'kgx', 'Alt + F2 → r → Enter', 'nautilus', 'r']
 disable-extension-version-validation=true
 disable-user-extensions=false
-disabled-extensions=['apps-menu@gnome-shell-extensions.gcampax.github.com', 'argos@pew.worldwidemann.com', 'blur-my-shell@aunetx', 'logomenu@aryan_k', 'window-list@gnome-shell-extensions.gcampax.github.com', 'drive-menu@gnome-shell-extensions.gcampax.github.com', 'places-menu@gnome-shell-extensions.gcampax.github.com', 'native-window-placement@gnome-shell-extensions.gcampax.github.com', 'launch-new-instance@gnome-shell-extensions.gcampax.github.com', 'monitor-brightness-volume@ailin.nemui', 'screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com', 'KeepAwake@jepfa.de', 'display-brightness-ddcutil@themightydeity.github.com', 'dash-to-dock@micxgx.gmail.com', 'Vitals@CoreCoding.com', 'tiling-assistant@leleat-on-github']
-enabled-extensions=['add-to-desktop@tommimon.github.com', 'appindicatorsupport@rgcjonas.gmail.com', 'auto-move-windows@gnome-shell-extensions.gcampax.github.com', 'caffeine@patapon.info', 'clipboard-history@alexsaveau.dev', 'dash2dock-lite@icedman.github.com', 'gsconnect@andyholmes.github.io', 'just-perfection-desktop@just-perfection', 'light-style@gnome-shell-extensions.gcampax.github.com', 'pip-on-top@rafostar.github.com', 'quick-settings-audio-panel@rayzeq.github.io', 'search-light@icedman.github.com', 'status-icons@gnome-shell-extensions.gcampax.github.com', 'system-monitor@gnome-shell-extensions.gcampax.github.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'windowsNavigator@gnome-shell-extensions.gcampax.github.com', 'workspace-indicator@gnome-shell-extensions.gcampax.github.com', 'pop-shell@system76.com', 'mediacontrols@cliffniff.github.com', 'arch-update@RaphaelRochet']
+disabled-extensions=['apps-menu@gnome-shell-extensions.gcampax.github.com', 'argos@pew.worldwidemann.com', 'blur-my-shell@aunetx', 'logomenu@aryan_k', 'window-list@gnome-shell-extensions.gcampax.github.com', 'drive-menu@gnome-shell-extensions.gcampax.github.com', 'places-menu@gnome-shell-extensions.gcampax.github.com', 'native-window-placement@gnome-shell-extensions.gcampax.github.com', 'launch-new-instance@gnome-shell-extensions.gcampax.github.com', 'monitor-brightness-volume@ailin.nemui', 'screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com', 'KeepAwake@jepfa.de', 'dash-to-dock@micxgx.gmail.com', 'Vitals@CoreCoding.com', 'display-brightness-ddcutil@themightydeity.github.com', 'tiling-assistant@leleat-on-github']
+enabled-extensions=['add-to-desktop@tommimon.github.com', 'appindicatorsupport@rgcjonas.gmail.com', 'arch-update@RaphaelRochet', 'auto-move-windows@gnome-shell-extensions.gcampax.github.com', 'caffeine@patapon.info', 'clipboard-history@alexsaveau.dev', 'dash2dock-lite@icedman.github.com', 'gsconnect@andyholmes.github.io', 'just-perfection-desktop@just-perfection', 'light-style@gnome-shell-extensions.gcampax.github.com', 'mediacontrols@cliffniff.github.com', 'pip-on-top@rafostar.github.com', 'quick-settings-audio-panel@rayzeq.github.io', 'search-light@icedman.github.com', 'status-icons@gnome-shell-extensions.gcampax.github.com', 'system-monitor@gnome-shell-extensions.gcampax.github.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'windowsNavigator@gnome-shell-extensions.gcampax.github.com', 'workspace-indicator@gnome-shell-extensions.gcampax.github.com', 'pop-shell@system76.com']
 favorite-apps=['google-chrome.desktop', 'spotify.desktop', 'code.desktop', 'mysql-workbench.desktop', 'postman.desktop', 'org.gnome.Console.desktop', 'notion.desktop', 'system-tray.desktop']
-last-selected-power-profile='power-saver'
+last-selected-power-profile='performance'
 welcome-dialog-last-shown-version='49.1'
 
 [org/gnome/shell/extensions/KeepAwake@jepfa.de]
@@ -535,6 +489,7 @@ user-enabled=true
 
 [org/gnome/shell/extensions/clipboard-history]
 display-mode=0
+private-mode=false
 window-width-percentage=33
 
 [org/gnome/shell/extensions/dash-to-dock]
@@ -596,20 +551,6 @@ scroll-sensitivity=0.40000000000000002
 shrink-icons=true
 trash-icon=true
 
-[org/gnome/shell/extensions/display-brightness-ddcutil]
-ddcutil-binary-path='/usr/bin/ddcutil'
-ddcutil-queue-ms=130.0
-ddcutil-sleep-multiplier=40.0
-decrease-brightness-shortcut=['<Control>XF86MonBrightnessDown']
-hide-system-indicator=false
-increase-brightness-shortcut=['<Control>XF86MonBrightnessUp']
-only-all-slider=false
-position-system-menu=3.0
-show-all-slider=false
-show-internal-slider=false
-show-value-label=false
-step-change-keyboard=1.0
-
 [org/gnome/shell/extensions/gsconnect]
 devices=['3ece46ec3872458487f43667ac96daf2']
 enabled=false
@@ -657,17 +598,8 @@ stick=true
 
 [org/gnome/shell/extensions/pop-shell]
 active-hint=false
-active-hint-border-radius=uint32 0
-focus-left=@as []
-focus-right=@as []
 gap-inner=uint32 0
 gap-outer=uint32 0
-pop-monitor-left=@as []
-pop-monitor-right=@as []
-pop-workspace-down=['<Shift><Control><Alt>Down']
-pop-workspace-up=['<Shift><Control><Alt>Up']
-show-skip-taskbar=true
-show-title=true
 tile-by-default=true
 
 [org/gnome/shell/extensions/quick-settings-audio-panel]
@@ -756,9 +688,9 @@ locations=[<(uint32 2, <('São Paulo', 'SBMT', true, [(-0.41044326824509736, -0.
 locations=@av []
 
 [org/gnome/software]
-check-timestamp=int64 1795621130
+check-timestamp=int64 1795731869
 first-run=false
-flatpak-purge-timestamp=int64 1795624458
+flatpak-purge-timestamp=int64 1795653347
 
 [org/gnome/system/location]
 enabled=true
@@ -785,3 +717,6 @@ sort-directories-first=false
 sort-order='ascending'
 type-format='category'
 window-position=(26, 23)
+
+[system/locale]
+region='pt_BR.UTF-8'

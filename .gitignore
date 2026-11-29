@@ -116,3 +116,7 @@ __pycache__/
 # Machine-specific Monitor & Window Session State
 .config/monitors.xml
 .config/tiling-assistant/tiledSessionRestore2.json
+
+# Large binary releases / AppImages
+*.AppImage
+Applications/

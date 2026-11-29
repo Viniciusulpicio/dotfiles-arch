@@ -322,7 +322,8 @@ rm -rf "$REPO_DIR/.config/Code/Cookies"* "$REPO_DIR/.config/Code/DIPS"* "$REPO_D
        "$REPO_DIR/.config/VirtualBox" "$REPO_DIR/.config/spotify" "$REPO_DIR/.config/pulse" \
        "$REPO_DIR/.config/mozilla" "$REPO_DIR/.config/ow-electron" "$REPO_DIR/.config/dconf/user" \
        "$REPO_DIR/.config/conky/weather.env" \
-       "$REPO_DIR/.config/monitors.xml" "$REPO_DIR/.config/tiling-assistant/tiledSessionRestore2.json" 2>/dev/null || true
+       "$REPO_DIR/.config/monitors.xml" "$REPO_DIR/.config/tiling-assistant/tiledSessionRestore2.json" \
+       "$REPO_DIR/.local/share/gnome-shell/brightnesses" 2>/dev/null || true
 
 # 10. VERIFICAÇÃO E COMMIT NO GIT
 echo "🌿 10. Sincronizando com o Git..."
