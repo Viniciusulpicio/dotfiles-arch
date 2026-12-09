@@ -26,15 +26,7 @@
 
 ## Demonstração (Showcase)
 
-<div align="center">
-  <img src="demo/showcase.gif" alt="Showcase Arch Linux + GNOME Rice" width="92%" style="border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,0.6);" />
-  <br><br>
-  <a href="demo/showcase.mp4">
-    <img src="https://img.shields.io/badge/🎬_Vídeo_1080p_com_Áudio-MP4-1793D1?style=for-the-badge&logo=gnome&logoColor=white" alt="Showcase 1080p MP4" />
-  </a>
-</div>
-
-<br>
+https://github.com/user-attachments/assets/d93561e2-36f9-4f25-8775-a85d3ffe96b5
 
 > **Gravação real da tela em 1080p (Wayland):**
 > Capturada diretamente na sessão GNOME Wayland via `gpu-screen-recorder` (com áudio do sistema via `default_output` no MP4) e [`scripts/record_showcase.py`](scripts/record_showcase.py): desktop com Dual Conky (`conky.conf` + `neofetch_conky.conf`), GNOME Console (`Alt + Q`) com Zsh/Powerlevel10k, `fastfetch`, `btop` e `cava` animando ao vivo em tiling do Pop Shell, Nautilus (`Super + E`), **System Tray Control Panel** (`127.0.0.1:4999`), **REA Studio** (`127.0.0.1:4321`), GNOME Activities Overview (`Super`) e Quick Settings (`Super + S`), seletor de wallpaper no Wofi (`Alt + W`) com Pywal ao vivo, Search Light (`Super + Space`), Wofi Launcher (`Alt + F`), ZenNote (`Super + N`) e Wlogout (`Alt + L`).
