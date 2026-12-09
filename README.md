@@ -27,20 +27,17 @@
 ## Demonstração (Showcase)
 
 <div align="center">
-  <img src="demo/showcase.gif" alt="Showcase Arch Linux + GNOME 51 Rice" width="92%" style="border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,0.6);" />
+  <img src="demo/showcase.gif" alt="Showcase Arch Linux + GNOME Rice" width="92%" style="border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,0.6);" />
   <br><br>
-  <a href="https://viniciusulpicio.github.io/dotfiles-arch/">
-    <img src="https://img.shields.io/badge/🌐_Simulador_Interativo_Real-GitHub_Pages-ea580c?style=for-the-badge&logo=archlinux&logoColor=white" alt="Simulador Interativo" />
-  </a>
   <a href="demo/showcase.mp4">
-    <img src="https://img.shields.io/badge/🎬_Vídeo_1080p_Full_HD-MP4-1793D1?style=for-the-badge&logo=gnome&logoColor=white" alt="Showcase 1080p MP4" />
+    <img src="https://img.shields.io/badge/🎬_Vídeo_1080p_com_Áudio-MP4-1793D1?style=for-the-badge&logo=gnome&logoColor=white" alt="Showcase 1080p MP4" />
   </a>
 </div>
 
 <br>
 
-> **Ambiente Interativo Fidedigno (`docs/index.html`):**
-> Inclui os componentes reais do repositório rodando direto no navegador: **WezTerm + Fastfetch (`john_wuthering.png`)**, **CAVA (`cava-pywalsync.sh`)**, **Dual Conky (`conky.conf` + `neofetch_conky.conf`)**, **Wofi Wallpaper Picker (`Alt + W`)** com as 9 paletas reais do Pywal, **System Tray Control Panel — XAMPP Edition (`http://127.0.0.1:4999`)** com os 297 serviços systemd, **REA Studio (`http://127.0.0.1:4321`)**, **ZenNote (`Super + N`)**, **Wlogout (`Alt + L`)** e **OpenWhip Visual**.
+> **Gravação real da tela em 1080p (Wayland):**
+> Capturada diretamente na sessão GNOME Wayland via `gpu-screen-recorder` (com áudio do sistema via `default_output` no MP4) e [`scripts/record_showcase.py`](scripts/record_showcase.py): desktop com Dual Conky (`conky.conf` + `neofetch_conky.conf`), GNOME Console (`Alt + Q`) com Zsh/Powerlevel10k, `fastfetch`, `btop` e `cava` animando ao vivo em tiling do Pop Shell, Nautilus (`Super + E`), **System Tray Control Panel** (`127.0.0.1:4999`), **REA Studio** (`127.0.0.1:4321`), GNOME Activities Overview (`Super`) e Quick Settings (`Super + S`), seletor de wallpaper no Wofi (`Alt + W`) com Pywal ao vivo, Search Light (`Super + Space`), Wofi Launcher (`Alt + F`), ZenNote (`Super + N`) e Wlogout (`Alt + L`).
 
 ---
 
