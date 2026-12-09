@@ -111,6 +111,7 @@ __pycache__/
 .local/bin/rclone
 .local/bin/composer
 .local/bin/desigma-*
+.local/bin/arduino-cli
 
 
 # Machine-specific Monitor & Window Session State

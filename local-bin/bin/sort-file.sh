@@ -1,1 +1,0 @@
-/home/vinicius/.rion-dotfiles/.script/sort-file.sh
