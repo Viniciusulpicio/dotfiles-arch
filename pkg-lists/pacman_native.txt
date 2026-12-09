@@ -77,8 +77,10 @@ gnome-user-docs
 gnome-user-share
 gnome-weather
 goverlay
+gpu-screen-recorder
 grilo-plugins
 grub
+gst-libav
 gst-thumbnailers
 gvfs
 gvfs-afc
@@ -125,6 +127,7 @@ mono
 mysql-workbench
 nano
 nautilus
+nautilus-python
 ncdu
 networkmanager
 network-manager-applet
@@ -193,6 +196,7 @@ trash-cli
 ttf-jetbrains-mono-nerd
 ufw
 unzip
+video-trimmer
 vim
 virtualbox
 virtualbox-host-dkms

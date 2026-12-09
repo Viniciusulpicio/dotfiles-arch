@@ -74,6 +74,11 @@
 * Montagem automatizada via Rclone (`GoogleDrive` e `DriveUnimar`) como serviços de usuário do systemd.
 * Indexador Tracker3 do GNOME calibrado para ignorar pastas remotas, economizando processamento e memória RAM.
 
+### 7. Replay Instantâneo & Corte Rápido (Estilo ShadowPlay)
+* Buffer contínuo de 3 minutos em RAM (1080p 60 FPS CFR + áudio AAC) via `gpu-screen-recorder` com aceleração por GPU.
+* Atalho `Alt + Z` salva o clipe em `~/Vídeos/Replays` com notificação clicável (**Cortar clipe** / **Abrir pasta**).
+* Corte sem re-encode via `video-trimmer` (`Alt + Shift + Z` ou botão direito **"Editar"** no Nautilus).
+
 ---
 
 ## Atalhos de Teclado (Keybindings)
@@ -89,6 +94,8 @@
 | <kbd>Super</kbd> + <kbd>N</kbd> | **Notas Rápidas** | Abre bloco flutuante para anotações instantâneas |
 | <kbd>Super</kbd> + <kbd>Setas</kbd> | **Tiling de Janelas** | Divide janelas nas metades ou quadrantes da tela |
 | <kbd>PrintScreen</kbd> | **Captura / Gravação** | Ferramenta do GNOME para imagem ou gravação de vídeo da tela |
+| <kbd>Alt</kbd> + <kbd>Z</kbd> | **Salvar Replay (3 min)** | Salva os últimos 3 minutos gravados em `~/Vídeos/Replays` |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> | **Cortar Último Replay** | Abre o clipe mais recente no `video-trimmer` |
 
 ---
 
@@ -128,7 +135,7 @@ graph TD
 ### Mídia, Comunicação & Utilitários
 * **Comunicação:** Discord (com Vesktop / BetterDiscord), Google Chrome, Firefox.
 * **Produtividade:** Notion (`notion-app-electron`), Remmina, Kolourpaint, Baobab.
-* **Mídia & Gravação:** Spotify, OBS Studio, Cava (Audio Visualizer), VLC, Showtime.
+* **Mídia & Gravação:** Spotify, OBS Studio, Cava (Audio Visualizer), VLC, Showtime, GPU Screen Recorder, Video Trimmer.
 
 ---
 

@@ -476,12 +476,16 @@ sudo systemctl enable --now mariadb.service 2>/dev/null || true
 sudo systemctl enable --now postgresql.service 2>/dev/null || true
 
 # Habilitar serviços de usuário (conky, syncthing, limpeza periódica de extensões, etc.)
-mkdir -p "$TARGET_HOME/temp"
+mkdir -p "$TARGET_HOME/temp" "$TARGET_HOME/Vídeos/Replays"
 [ -f "$SCRIPT_DIR/.config/syncthing/stignore.default" ] && cp -f "$SCRIPT_DIR/.config/syncthing/stignore.default" "$TARGET_HOME/temp/.stignore" 2>/dev/null || true
+rm -f "$TARGET_HOME/.config/systemd/user/graphical-session.target.wants/gpu-screen-recorder-replay.service" 2>/dev/null || true
 systemctl --user enable conky.service 2>/dev/null || true
 systemctl --user enable --now syncthing.service leis-sync.timer 2>/dev/null || true
 systemctl --user daemon-reload 2>/dev/null || true
 systemctl --user enable --now clean-old-extensions.timer 2>/dev/null || true
+if command -v gpu-screen-recorder >/dev/null 2>&1 && [ -f "$TARGET_HOME/.config/systemd/user/gpu-screen-recorder-replay.service" ]; then
+    systemctl --user enable --now gpu-screen-recorder-replay.service 2>/dev/null || true
+fi
 
 # 16. CORREÇÕES DO GNOME 51 E MANUTENÇÃO
 echo ""

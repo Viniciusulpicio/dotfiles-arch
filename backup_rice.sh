@@ -129,6 +129,7 @@ if command -v dconf &> /dev/null; then
     dconf dump /org/gtk/settings/file-chooser/ 2>/dev/null > "$REPO_DIR/gnome-settings/gtk-file-chooser.dconf" || true
     dconf dump /org/gnome/desktop/app-folders/ > "$REPO_DIR/gnome-settings/app-folders.dconf" 2>/dev/null || true
     dconf read /org/gnome/shell/app-picker-layout > "$REPO_DIR/gnome-settings/app-picker-layout.gv" 2>/dev/null || true
+    dconf dump /org/gnome/settings-daemon/plugins/media-keys/ 2>/dev/null > "$REPO_DIR/gnome-settings/media-keys.dconf" || true
     echo "  ✓ Dconf exportado com sucesso (independente de monitor)"
 fi
 
@@ -204,7 +205,7 @@ echo "🔤 7. Copiando assets em ~/.local/share..."
 if [ -d "$HOME/.local/share/gnome-shell" ]; then
     copy_safe "$HOME/.local/share/gnome-shell" "$REPO_DIR/.local/share/"
 fi
-for share_dir in fonts icons themes applications logisim pixmaps; do
+for share_dir in fonts icons themes applications logisim pixmaps nautilus-python; do
     if [ -d "$HOME/.local/share/$share_dir" ]; then
         copy_safe "$HOME/.local/share/$share_dir" "$REPO_DIR/.local/share/"
     fi

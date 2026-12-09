@@ -1,0 +1,15 @@
+[Unit]
+Description=GPU Screen Recorder Instant Replay (3 min)
+PartOf=graphical-session.target
+After=graphical-session.target pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/mkdir -p %h/Vídeos/Replays
+ExecStart=/usr/bin/gpu-screen-recorder -w screen -f 60 -fm cfr -r 180 -c mp4 -ac aac -a default_output -keyint 1 -replay-storage ram -sc %h/.local/bin/replay-saved-notify.sh -o %h/Vídeos/Replays
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+
+[Install]
+WantedBy=graphical-session.target

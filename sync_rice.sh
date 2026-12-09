@@ -154,7 +154,7 @@ if [ -d "$SCRIPT_DIR/.local/share" ]; then
 fi
 
 # Ajustar caminhos hardcoded em .config e .local/share/applications
-find "$TARGET_HOME/.config" "$TARGET_HOME/.local/share/applications" -maxdepth 3 -type f \( -name "*.json" -o -name "*.conf" -o -name "*.ini" -o -name "*.sh" -o -name "*.desktop" \) -exec sed -i "s|/home/vinicius|$TARGET_HOME|g" {} + 2>/dev/null || true
+find "$TARGET_HOME/.config" "$TARGET_HOME/.local/share/applications" -maxdepth 3 -type f \( -name "*.json" -o -name "*.conf" -o -name "*.ini" -o -name "*.sh" -o -name "*.desktop" -o -name "*.service" \) -exec sed -i "s|/home/vinicius|$TARGET_HOME|g" {} + 2>/dev/null || true
 
 # Atualizar caches de ícones e atalhos (.desktop) para Logisim, OpenWhip, etc.
 if command -v gtk-update-icon-cache &>/dev/null && [ -d "$TARGET_HOME/.local/share/icons/hicolor" ]; then
@@ -235,6 +235,9 @@ if command -v dconf &>/dev/null; then
     if [ -f "$SCRIPT_DIR/gnome-settings/app-picker-layout.gv" ]; then
         dconf write /org/gnome/shell/app-picker-layout "$(cat "$SCRIPT_DIR/gnome-settings/app-picker-layout.gv")" 2>/dev/null || true
     fi
+    if [ -f "$SCRIPT_DIR/gnome-settings/media-keys.dconf" ]; then
+        sed "s|/home/vinicius|$TARGET_HOME|g" "$SCRIPT_DIR/gnome-settings/media-keys.dconf" | dconf load /org/gnome/settings-daemon/plugins/media-keys/ 2>/dev/null || true
+    fi
     echo "  ✓ Grade de aplicativos, Nautilus, Tracker e dconf sincronizados."
 fi
 
@@ -255,14 +258,18 @@ rm -rf "$TARGET_HOME/.local/share/gnome-shell/extensions/display-brightness-ddcu
        "$TARGET_HOME/.config/systemd/user/default.target.wants/monitor-brightness-sync.service" \
        "$TARGET_HOME/.local/share/gnome-shell/brightnesses" 2>/dev/null || true
 
-mkdir -p "$TARGET_HOME/GoogleDrive" "$TARGET_HOME/DriveUnimar" "$TARGET_HOME/temp"
+mkdir -p "$TARGET_HOME/GoogleDrive" "$TARGET_HOME/DriveUnimar" "$TARGET_HOME/temp" "$TARGET_HOME/Vídeos/Replays"
 rm -f "$TARGET_HOME/.local/bin/dev-sync" "$TARGET_HOME/.local/bin/dev-push" "$TARGET_HOME/.local/bin/dev-pull" "$TARGET_HOME/.config/rclone/dev-filter.txt" 2>/dev/null || true
 rclone purge GoogleDrive:dev-workspace 2>/dev/null || true
 [ -f "$SCRIPT_DIR/.config/syncthing/stignore.default" ] && cp -f "$SCRIPT_DIR/.config/syncthing/stignore.default" "$TARGET_HOME/temp/.stignore" 2>/dev/null || true
 rm -f "$TARGET_HOME/GoogleDrive/.trackerignore" "$TARGET_HOME/GoogleDrive/.nomedia" "$TARGET_HOME/DriveUnimar/.trackerignore" "$TARGET_HOME/DriveUnimar/.nomedia" 2>/dev/null || true
-rm -f "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-googledrive.service" "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-driveunimar.service" 2>/dev/null || true
+rm -f "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-googledrive.service" "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-driveunimar.service" "$TARGET_HOME/.config/systemd/user/graphical-session.target.wants/gpu-screen-recorder-replay.service" 2>/dev/null || true
 systemctl --user daemon-reload 2>/dev/null || true
 systemctl --user enable --now syncthing.service leis-sync.timer 2>/dev/null || true
+if command -v gpu-screen-recorder >/dev/null 2>&1 && [ -f "$TARGET_HOME/.config/systemd/user/gpu-screen-recorder-replay.service" ]; then
+    systemctl --user enable --now gpu-screen-recorder-replay.service 2>/dev/null || true
+    systemctl --user restart gpu-screen-recorder-replay.service 2>/dev/null || true
+fi
 
 # Parear automaticamente o Syncthing desta maquina (PC/Notebook) com o Mini Servidor (TV Box)
 if command -v syncthing >/dev/null 2>&1 || [ -x "$TARGET_HOME/.local/bin/syncthing" ]; then
