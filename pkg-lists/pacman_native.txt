@@ -83,6 +83,7 @@ grilo-plugins
 grub
 gst-libav
 gst-thumbnailers
+gtksourceview4
 gvfs
 gvfs-afc
 gvfs-dnssd
@@ -108,6 +109,7 @@ lib32-gamemode
 lib32-vulkan-intel
 libaio
 libayatana-appindicator
+libnotify
 libratbag
 libreoffice-fresh
 libreoffice-fresh-pt-br
@@ -160,6 +162,8 @@ playerctl
 postgresql
 power-profiles-daemon
 powertop
+psmisc
+python-evdev
 python-gobject
 python-markdown
 python-pexpect

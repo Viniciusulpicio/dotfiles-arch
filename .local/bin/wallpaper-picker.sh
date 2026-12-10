@@ -91,7 +91,8 @@ magick "$SELECTED" \
 FINAL_WALLPAPER="$GENERATED_WALL"
 
 # --- APLICAÇÃO ---
-[ -x "$WAL_BIN" ] && "$WAL_BIN" -i "$FINAL_WALLPAPER" -n
+rm -f "$HOME/.cache/wal/schemes/"*current_wallpaper_fixed* 2>/dev/null || true
+[ -x "$WAL_BIN" ] && "$WAL_BIN" -i "$FINAL_WALLPAPER" -n -s -t
 
 URI_FILE=$(python3 -c "import urllib.parse, sys; print('file://' + urllib.parse.quote(sys.argv[1]))" "$FINAL_WALLPAPER")
 

@@ -1,0 +1,4 @@
+[/]
+action-middle-click-titlebar='minimize'
+button-layout=':minimize,maximize,close'
+num-workspaces=3

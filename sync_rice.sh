@@ -155,7 +155,12 @@ fi
 
 if [ -d "$SCRIPT_DIR/.local/share" ]; then
     mkdir -p "$TARGET_HOME/.local/share"
-    cp -rf "$SCRIPT_DIR/.local/share/"* "$TARGET_HOME/.local/share/" 2>/dev/null || true
+    cp -rf --remove-destination "$SCRIPT_DIR/.local/share/"* "$TARGET_HOME/.local/share/" 2>/dev/null || true
+fi
+
+if [ -d "$SCRIPT_DIR/Pictures" ]; then
+    mkdir -p "$TARGET_HOME/Pictures/Wallpaper"
+    rsync -a "$SCRIPT_DIR/Pictures/" "$TARGET_HOME/Pictures/" 2>/dev/null || true
 fi
 
 # Ajustar caminhos hardcoded em .config e .local/share/applications
@@ -241,9 +246,22 @@ if command -v dconf &>/dev/null; then
         dconf write /org/gnome/shell/app-picker-layout "$(cat "$SCRIPT_DIR/gnome-settings/app-picker-layout.gv")" 2>/dev/null || true
     fi
     if [ -f "$SCRIPT_DIR/gnome-settings/media-keys.dconf" ]; then
+        dconf reset -f /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ 2>/dev/null || true
         sed "s|/home/vinicius|$TARGET_HOME|g" "$SCRIPT_DIR/gnome-settings/media-keys.dconf" | dconf load /org/gnome/settings-daemon/plugins/media-keys/ 2>/dev/null || true
     fi
-    echo "  ✓ Grade de aplicativos, Nautilus, Tracker e dconf sincronizados."
+    if [ -f "$SCRIPT_DIR/gnome-settings/wm-keybindings.dconf" ]; then
+        dconf load /org/gnome/desktop/wm/keybindings/ < "$SCRIPT_DIR/gnome-settings/wm-keybindings.dconf" 2>/dev/null || true
+    fi
+    if [ -f "$SCRIPT_DIR/gnome-settings/wm-preferences.dconf" ]; then
+        dconf load /org/gnome/desktop/wm/preferences/ < "$SCRIPT_DIR/gnome-settings/wm-preferences.dconf" 2>/dev/null || true
+    fi
+    if [ -f "$SCRIPT_DIR/gnome-settings/gnome-interface.dconf" ]; then
+        dconf load /org/gnome/desktop/interface/ < "$SCRIPT_DIR/gnome-settings/gnome-interface.dconf" 2>/dev/null || true
+    fi
+    if [ -f "$SCRIPT_DIR/gnome-settings/console.dconf" ]; then
+        grep -vE "$DCONF_MONITOR_FILTER" "$SCRIPT_DIR/gnome-settings/console.dconf" | dconf load /org/gnome/Console/ 2>/dev/null || true
+    fi
+    echo "  ✓ Grade de aplicativos, Nautilus, Tracker, atalhos e dconf sincronizados."
 fi
 
 if [ -f "$SCRIPT_DIR/pkg-lists/gnome_extensions_enabled.txt" ] && command -v gnome-extensions &>/dev/null; then
@@ -278,10 +296,28 @@ if command -v gpu-screen-recorder >/dev/null 2>&1 && [ -f "$TARGET_HOME/.config/
     systemctl --user restart gpu-screen-recorder-replay.service 2>/dev/null || true
 fi
 
+if [ -f "$SCRIPT_DIR/etc/sysctl.d/99-desktop-responsiveness.conf" ]; then
+    if ! cmp -s "$SCRIPT_DIR/etc/sysctl.d/99-desktop-responsiveness.conf" "/etc/sysctl.d/99-desktop-responsiveness.conf" 2>/dev/null; then
+        sudo mkdir -p /etc/sysctl.d 2>/dev/null || true
+        sudo cp -f "$SCRIPT_DIR/etc/sysctl.d/99-desktop-responsiveness.conf" /etc/sysctl.d/ 2>/dev/null || true
+        sudo sysctl --system >/dev/null 2>&1 || true
+    fi
+fi
+if [ -d "$SCRIPT_DIR/system-tray" ] && ! sudo test -f /etc/polkit-1/rules.d/50-system-tray.rules 2>/dev/null; then
+    sudo tee /etc/polkit-1/rules.d/50-system-tray.rules >/dev/null << 'RULE' 2>/dev/null || true
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});
+RULE
+fi
+
 # Parear automaticamente o Syncthing desta maquina (PC/Notebook) com o Mini Servidor (TV Box)
 if command -v syncthing >/dev/null 2>&1 || [ -x "$TARGET_HOME/.local/bin/syncthing" ]; then
     ST_BIN=$(command -v syncthing 2>/dev/null || echo "$TARGET_HOME/.local/bin/syncthing")
     TVBOX_ID="T5VBZM2-7YCAG4N-AEHV2UN-HLHCQLB-F33MNJS-PY5XPDX-NJLISQU-FH22GAT"
+    LOCAL_HOST=$(uname -n)
     sleep 2
     MY_ID=$("$ST_BIN" cli show system 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin)['myID'])" 2>/dev/null || true)
     if [ -n "$MY_ID" ] && [ "$MY_ID" != "$TVBOX_ID" ]; then
@@ -292,7 +328,7 @@ if command -v syncthing >/dev/null 2>&1 || [ -x "$TARGET_HOME/.local/bin/syncthi
         ssh -o BatchMode=yes -o ConnectTimeout=3 vinicius@192.168.0.215 "
             K=\$(sed -n 's/.*<apikey>\(.*\)<\/apikey>.*/\1/p' /mnt/storage/servicos/syncthing/config/config.xml)
             S='docker exec syncthing syncthing cli --gui-address=http://127.0.0.1:8384 --gui-apikey='\$K
-            \$S config devices add --device-id '$MY_ID' --name '\$(hostname)' 2>/dev/null || true
+            \$S config devices add --device-id '$MY_ID' --name '$LOCAL_HOST' 2>/dev/null || true
             \$S config devices '$MY_ID' auto-accept-folders set true 2>/dev/null || true
             \$S config folders 'dev-workspace' devices add --device-id '$MY_ID' 2>/dev/null || true
         " 2>/dev/null || true
@@ -301,6 +337,9 @@ if command -v syncthing >/dev/null 2>&1 || [ -x "$TARGET_HOME/.local/bin/syncthi
 fi
 if rclone listremotes 2>/dev/null | grep -q "^GoogleDrive:"; then
     systemctl --user enable --now rclone-googledrive.service 2>/dev/null || true
+fi
+if rclone listremotes 2>/dev/null | grep -q "^DriveUnimar:"; then
+    systemctl --user enable --now rclone-driveunimar.service 2>/dev/null || true
 fi
 if ! pgrep -f "$TARGET_HOME/openwhip-visual" >/dev/null 2>&1; then
     if [ -x "$TARGET_HOME/openwhip-visual/node_modules/electron/dist/electron" ]; then

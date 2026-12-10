@@ -88,7 +88,8 @@ CRITICAL_PKGS=(
     "imagemagick" "fastfetch" "alacritty" "wezterm"
     "btop" "cava" "conky" "neofetch"
     "pipewire" "pipewire-alsa" "pipewire-jack" "pipewire-pulse" "wireplumber"
-    "python-pywal" "python-gobject" "libayatana-appindicator"
+    "python-pywal" "python-gobject" "python-evdev" "libayatana-appindicator"
+    "gtksourceview4" "libnotify" "psmisc" "nautilus-python"
     "nodejs" "npm" "electron"
     "dconf" "gnome-shell-extensions" "gnome-tweaks"
     "ttf-jetbrains-mono-nerd" "noto-fonts" "noto-fonts-cjk"
@@ -209,7 +210,12 @@ for item in "$SCRIPT_DIR/.config"/*; do
         mkdir -p "$BACKUP_DIR"
         cp -rf "$TARGET_HOME/.config/$base" "$BACKUP_DIR/" 2>/dev/null || true
     fi
-    cp -rf "$item" "$TARGET_HOME/.config/" 2>/dev/null || true
+    if [ "$base" = "systemd" ]; then
+        mkdir -p "$TARGET_HOME/.config/systemd/user"
+        cp -f "$item/user/"*.service "$item/user/"*.timer "$TARGET_HOME/.config/systemd/user/" 2>/dev/null || true
+    else
+        cp -rf "$item" "$TARGET_HOME/.config/" 2>/dev/null || true
+    fi
 done
 rm -f "$TARGET_HOME/.config/tiling-assistant/tiledSessionRestore2.json" 2>/dev/null || true
 rm -rf "$TARGET_HOME/.config/'*'" 2>/dev/null || true
@@ -248,7 +254,7 @@ if [ -d "$SCRIPT_DIR/Pictures" ]; then
 fi
 
 if [ -d "$SCRIPT_DIR/.local/bin" ]; then
-    cp -rf "$SCRIPT_DIR/.local/bin/"* "$TARGET_HOME/.local/bin/" 2>/dev/null || true
+    cp -rf --remove-destination "$SCRIPT_DIR/.local/bin/"* "$TARGET_HOME/.local/bin/" 2>/dev/null || true
     chmod +x "$TARGET_HOME/.local/bin/"* 2>/dev/null || true
 fi
 
@@ -259,7 +265,7 @@ if [ -d "$SCRIPT_DIR/scripts" ]; then
 fi
 
 if [ -d "$SCRIPT_DIR/.local/share" ]; then
-    cp -rf "$SCRIPT_DIR/.local/share/"* "$TARGET_HOME/.local/share/" 2>/dev/null || true
+    cp -rf --remove-destination "$SCRIPT_DIR/.local/share/"* "$TARGET_HOME/.local/share/" 2>/dev/null || true
 fi
 
 # Compilar schemas das extensões GNOME
@@ -334,9 +340,34 @@ fi
 if [ -f "$SCRIPT_DIR/gnome-settings/gnome-extensions.dconf" ]; then
     sed "s|/home/vinicius|$TARGET_HOME|g" "$SCRIPT_DIR/gnome-settings/gnome-extensions.dconf" | grep -vE "$DCONF_MONITOR_FILTER" | dconf load /org/gnome/shell/extensions/ 2>/dev/null || true
 fi
+if [ -f "$SCRIPT_DIR/gnome-settings/nautilus.dconf" ]; then
+    grep -vE "$DCONF_MONITOR_FILTER" "$SCRIPT_DIR/gnome-settings/nautilus.dconf" | dconf load /org/gnome/nautilus/ 2>/dev/null || true
+fi
+if [ -f "$SCRIPT_DIR/gnome-settings/tracker.dconf" ]; then
+    sed "s|/home/vinicius|$TARGET_HOME|g" "$SCRIPT_DIR/gnome-settings/tracker.dconf" | dconf load /org/freedesktop/tracker/ 2>/dev/null || true
+fi
+if [ -f "$SCRIPT_DIR/gnome-settings/gtk-file-chooser.dconf" ]; then
+    grep -vE "$DCONF_MONITOR_FILTER" "$SCRIPT_DIR/gnome-settings/gtk-file-chooser.dconf" | dconf load /org/gtk/settings/file-chooser/ 2>/dev/null || true
+fi
+if [ -f "$SCRIPT_DIR/gnome-settings/media-keys.dconf" ]; then
+    dconf reset -f /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ 2>/dev/null || true
+    sed "s|/home/vinicius|$TARGET_HOME|g" "$SCRIPT_DIR/gnome-settings/media-keys.dconf" | dconf load /org/gnome/settings-daemon/plugins/media-keys/ 2>/dev/null || true
+fi
+if [ -f "$SCRIPT_DIR/gnome-settings/wm-keybindings.dconf" ]; then
+    dconf load /org/gnome/desktop/wm/keybindings/ < "$SCRIPT_DIR/gnome-settings/wm-keybindings.dconf" 2>/dev/null || true
+fi
+if [ -f "$SCRIPT_DIR/gnome-settings/wm-preferences.dconf" ]; then
+    dconf load /org/gnome/desktop/wm/preferences/ < "$SCRIPT_DIR/gnome-settings/wm-preferences.dconf" 2>/dev/null || true
+fi
+if [ -f "$SCRIPT_DIR/gnome-settings/gnome-interface.dconf" ]; then
+    dconf load /org/gnome/desktop/interface/ < "$SCRIPT_DIR/gnome-settings/gnome-interface.dconf" 2>/dev/null || true
+fi
+if [ -f "$SCRIPT_DIR/gnome-settings/console.dconf" ]; then
+    grep -vE "$DCONF_MONITOR_FILTER" "$SCRIPT_DIR/gnome-settings/console.dconf" | dconf load /org/gnome/Console/ 2>/dev/null || true
+fi
 
 # Ajustar eventuais caminhos com usuário hardcoded nas configs e atalhos restaurados
-find "$TARGET_HOME/.config" "$TARGET_HOME/.local/share/applications" -maxdepth 3 -type f \( -name "*.json" -o -name "*.conf" -o -name "*.ini" -o -name "*.sh" -o -name "*.desktop" \) -exec sed -i "s|/home/vinicius|$TARGET_HOME|g" {} + 2>/dev/null || true
+find "$TARGET_HOME/.config" "$TARGET_HOME/.local/share/applications" -maxdepth 3 -type f \( -name "*.json" -o -name "*.conf" -o -name "*.ini" -o -name "*.sh" -o -name "*.desktop" -o -name "*.service" \) -exec sed -i "s|/home/vinicius|$TARGET_HOME|g" {} + 2>/dev/null || true
 
 # Atualizar caches de ícones e .desktop antes de aplicar a grade de aplicativos
 if command -v gtk-update-icon-cache &>/dev/null && [ -d "$TARGET_HOME/.local/share/icons/hicolor" ]; then
@@ -357,6 +388,8 @@ fi
 # Habilitar extensões do GNOME
 if [ -f "$SCRIPT_DIR/pkg-lists/gnome_extensions_enabled.txt" ] && command -v gnome-extensions &> /dev/null; then
     echo "  -> Habilitando extensões ativas..."
+    gnome-extensions disable tiling-assistant@leleat-on-github 2>/dev/null || true
+    gnome-extensions disable display-brightness-ddcutil@themightydeity.github.com 2>/dev/null || true
     while read -r ext; do
         [[ -z "$ext" || "$ext" =~ ^# ]] && continue
         gnome-extensions enable "$ext" 2>/dev/null || true
@@ -455,10 +488,16 @@ rm -f "$TARGET_HOME/DriveUnimar/.trackerignore" "$TARGET_HOME/DriveUnimar/.nomed
 gsettings set org.freedesktop.Tracker3.Miner.Files ignored-directories "['po', 'CVS', 'core-dumps', 'lost+found', 'DriveUnimar', 'GoogleDrive']" 2>/dev/null || true
 gsettings set org.gnome.nautilus.preferences show-image-thumbnails "local-only" 2>/dev/null || true
 
-# Habilitar montagem em nuvem de alta performance (remover arquivos normais em default.target.wants antes de criar symlink)
+# Habilitar montagem em nuvem apenas se os remotes rclone estiverem configurados
+find "$TARGET_HOME/.config/systemd/user" -maxdepth 2 -path '*.wants/*' -type f -delete 2>/dev/null || true
 rm -f "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-googledrive.service" "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-driveunimar.service" 2>/dev/null || true
 systemctl --user daemon-reload 2>/dev/null || true
-systemctl --user enable --now rclone-googledrive.service rclone-driveunimar.service 2>/dev/null || true
+if rclone listremotes 2>/dev/null | grep -q "^GoogleDrive:"; then
+    systemctl --user enable --now rclone-googledrive.service 2>/dev/null || true
+fi
+if rclone listremotes 2>/dev/null | grep -q "^DriveUnimar:"; then
+    systemctl --user enable --now rclone-driveunimar.service 2>/dev/null || true
+fi
 echo "  ✓ Nautilus e Rclone configurados contra travamentos."
 
 # 15. SERVIÇOS DO SISTEMA E SHELL PADRÃO
@@ -475,14 +514,14 @@ fi
 sudo systemctl enable --now mariadb.service 2>/dev/null || true
 sudo systemctl enable --now postgresql.service 2>/dev/null || true
 
-# Habilitar serviços de usuário (conky, syncthing, limpeza periódica de extensões, etc.)
+# Habilitar serviços de usuário (conky, syncthing, limpeza periódica de extensões, replay, etc.)
 mkdir -p "$TARGET_HOME/temp" "$TARGET_HOME/Vídeos/Replays"
 [ -f "$SCRIPT_DIR/.config/syncthing/stignore.default" ] && cp -f "$SCRIPT_DIR/.config/syncthing/stignore.default" "$TARGET_HOME/temp/.stignore" 2>/dev/null || true
+find "$TARGET_HOME/.config/systemd/user" -maxdepth 2 -path '*.wants/*' -type f -delete 2>/dev/null || true
 rm -f "$TARGET_HOME/.config/systemd/user/graphical-session.target.wants/gpu-screen-recorder-replay.service" 2>/dev/null || true
-systemctl --user enable conky.service 2>/dev/null || true
-systemctl --user enable --now syncthing.service leis-sync.timer 2>/dev/null || true
 systemctl --user daemon-reload 2>/dev/null || true
-systemctl --user enable --now clean-old-extensions.timer 2>/dev/null || true
+systemctl --user enable --now syncthing.service leis-sync.timer backup-dotfiles.timer clean-user-cache.timer clean-old-extensions.timer conky.service 2>/dev/null || true
+systemctl --user enable gamemoded.service 2>/dev/null || true
 if command -v gpu-screen-recorder >/dev/null 2>&1 && [ -f "$TARGET_HOME/.config/systemd/user/gpu-screen-recorder-replay.service" ]; then
     systemctl --user enable --now gpu-screen-recorder-replay.service 2>/dev/null || true
 fi

@@ -60,7 +60,7 @@ enable-fullscreen=false
 enable-mpris=false
 indicator-position=0
 indicator-position-index=0
-indicator-position-max=5
+indicator-position-max=4
 restore-state=true
 show-indicator='always'
 user-enabled=true
@@ -129,6 +129,20 @@ scroll-sensitivity=0.40000000000000002
 shrink-icons=true
 trash-icon=true
 
+[display-brightness-ddcutil]
+ddcutil-binary-path='/usr/bin/ddcutil'
+ddcutil-queue-ms=130.0
+ddcutil-sleep-multiplier=40.0
+decrease-brightness-shortcut=['<Control>XF86MonBrightnessDown']
+hide-system-indicator=false
+increase-brightness-shortcut=['<Control>XF86MonBrightnessUp']
+only-all-slider=false
+position-system-menu=3.0
+show-all-slider=false
+show-internal-slider=false
+show-value-label=false
+step-change-keyboard=1.0
+
 [gsconnect]
 devices=['3ece46ec3872458487f43667ac96daf2']
 enabled=false
@@ -176,8 +190,17 @@ stick=true
 
 [pop-shell]
 active-hint=false
+active-hint-border-radius=uint32 0
+focus-left=@as []
+focus-right=@as []
 gap-inner=uint32 0
 gap-outer=uint32 0
+pop-monitor-left=@as []
+pop-monitor-right=@as []
+pop-workspace-down=['<Shift><Control><Alt>Down']
+pop-workspace-up=['<Shift><Control><Alt>Up']
+show-skip-taskbar=true
+show-title=true
 tile-by-default=true
 
 [quick-settings-audio-panel]

@@ -6,12 +6,12 @@ StartLimitBurst=5
 
 [Service]
 Type=forking
-ExecStart=/home/vinicius/.config/conky/autostart.sh
+ExecStart=%h/.config/conky/autostart.sh
 Restart=on-failure
 RestartSec=5
 Environment=DISPLAY=:0
 Environment=WAYLAND_DISPLAY=wayland-0
-Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=XDG_RUNTIME_DIR=%t
 
 [Install]
 WantedBy=graphical-session.target

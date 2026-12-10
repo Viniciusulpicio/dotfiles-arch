@@ -1,6 +1,6 @@
 #!/bin/bash
 # Matar instâncias anteriores do conky
-killall conky 2>/dev/null
+pkill -x conky 2>/dev/null || killall conky 2>/dev/null || true
 
 sleep 1
 

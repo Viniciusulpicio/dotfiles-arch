@@ -3,4 +3,4 @@ Description=Baixar Wallpapers do Pinterest
 
 [Service]
 Type=oneshot
-ExecStart=/home/vinicius/Scripts/update_wallpaper.sh
+ExecStart=%h/dotfiles-arch/Scripts/update_wallpaper.sh

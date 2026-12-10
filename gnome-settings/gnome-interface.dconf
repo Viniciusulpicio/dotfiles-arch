@@ -1,0 +1,9 @@
+[/]
+clock-show-date=true
+clock-show-seconds=false
+clock-show-weekday=false
+color-scheme='prefer-dark'
+enable-animations=true
+show-battery-percentage=false
+text-scaling-factor=1.0
+toolkit-accessibility=false

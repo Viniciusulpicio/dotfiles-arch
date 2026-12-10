@@ -130,6 +130,10 @@ if command -v dconf &> /dev/null; then
     dconf dump /org/gnome/desktop/app-folders/ > "$REPO_DIR/gnome-settings/app-folders.dconf" 2>/dev/null || true
     dconf read /org/gnome/shell/app-picker-layout > "$REPO_DIR/gnome-settings/app-picker-layout.gv" 2>/dev/null || true
     dconf dump /org/gnome/settings-daemon/plugins/media-keys/ 2>/dev/null > "$REPO_DIR/gnome-settings/media-keys.dconf" || true
+    dconf dump /org/gnome/desktop/wm/keybindings/ 2>/dev/null > "$REPO_DIR/gnome-settings/wm-keybindings.dconf" || true
+    dconf dump /org/gnome/desktop/wm/preferences/ 2>/dev/null > "$REPO_DIR/gnome-settings/wm-preferences.dconf" || true
+    dconf dump /org/gnome/desktop/interface/ 2>/dev/null > "$REPO_DIR/gnome-settings/gnome-interface.dconf" || true
+    dconf dump /org/gnome/Console/ 2>/dev/null | grep -vE "$DCONF_MONITOR_FILTER" > "$REPO_DIR/gnome-settings/console.dconf" || true
     echo "  ✓ Dconf exportado com sucesso (independente de monitor)"
 fi
 
@@ -193,7 +197,7 @@ fi
 echo "📜 6. Copiando scripts em ~/.local/bin e ~/scripts (excluindo binários pesados)..."
 if [ -d "$HOME/.local/bin" ]; then
     mkdir -p "$REPO_DIR/.local/bin"
-    rsync -avL --exclude='agy*' --exclude='rclone' --exclude='syncthing' --exclude='composer' --exclude='desigma-*' --exclude='arduino-cli' "$HOME/.local/bin/" "$REPO_DIR/.local/bin/" > /dev/null 2>&1 || true
+    rsync -avL --exclude='agy*' --exclude='rclone' --exclude='syncthing' --exclude='composer' --exclude='desigma-*' --exclude='arduino-cli' --exclude='pio' --exclude='platformio' --exclude='piodebuggdb' --exclude='esptool*' --exclude='espsecure*' --exclude='espefuse*' --exclude='esp_rfc2217_server*' --exclude='litellm*' "$HOME/.local/bin/" "$REPO_DIR/.local/bin/" > /dev/null 2>&1 || true
 fi
 if [ -d "$HOME/scripts" ]; then
     mkdir -p "$REPO_DIR/scripts"
