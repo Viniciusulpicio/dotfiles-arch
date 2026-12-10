@@ -309,7 +309,7 @@ fi
 
 # Limpeza profunda de bloat / caches / symlinks residuais na pasta de dotfiles
 echo "🧹 Limpando caches e dados temporários do repositório..."
-rm -rf "$REPO_DIR/.config/'*'" 2>/dev/null || true
+rm -rf "$REPO_DIR/.config/'*'" "$REPO_DIR/.config/systemd/user/"*.wants 2>/dev/null || true
 rm -rf "$REPO_DIR/.config/Code/Cookies"* "$REPO_DIR/.config/Code/DIPS"* "$REPO_DIR/.config/Code/Dawn"* \
        "$REPO_DIR/.config/Code/Dictionaries" "$REPO_DIR/.config/Code/GPUCache" "$REPO_DIR/.config/Code/Crashpad" \
        "$REPO_DIR/.config/Code/Local Storage" "$REPO_DIR/.config/Code/Preferences" "$REPO_DIR/.config/Code/Service Worker" \

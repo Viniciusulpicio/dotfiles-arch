@@ -133,12 +133,17 @@ for item in "$SCRIPT_DIR/.config"/*; do
         mkdir -p "$BACKUP_DIR/.config"
         cp -rf "$TARGET_HOME/.config/$base" "$BACKUP_DIR/.config/" 2>/dev/null || true
     fi
-    cp -rf "$item" "$TARGET_HOME/.config/" 2>/dev/null || true
+    if [ "$base" = "systemd" ]; then
+        mkdir -p "$TARGET_HOME/.config/systemd/user"
+        cp -f "$item/user/"*.service "$item/user/"*.timer "$TARGET_HOME/.config/systemd/user/" 2>/dev/null || true
+    else
+        cp -rf "$item" "$TARGET_HOME/.config/" 2>/dev/null || true
+    fi
 done
 
 if [ -d "$SCRIPT_DIR/.local/bin" ]; then
     mkdir -p "$TARGET_HOME/.local/bin"
-    cp -rf "$SCRIPT_DIR/.local/bin/"* "$TARGET_HOME/.local/bin/" 2>/dev/null || true
+    cp -rf --remove-destination "$SCRIPT_DIR/.local/bin/"* "$TARGET_HOME/.local/bin/" 2>/dev/null || true
     chmod +x "$TARGET_HOME/.local/bin/"* 2>/dev/null || true
 fi
 
@@ -263,9 +268,11 @@ rm -f "$TARGET_HOME/.local/bin/dev-sync" "$TARGET_HOME/.local/bin/dev-push" "$TA
 rclone purge GoogleDrive:dev-workspace 2>/dev/null || true
 [ -f "$SCRIPT_DIR/.config/syncthing/stignore.default" ] && cp -f "$SCRIPT_DIR/.config/syncthing/stignore.default" "$TARGET_HOME/temp/.stignore" 2>/dev/null || true
 rm -f "$TARGET_HOME/GoogleDrive/.trackerignore" "$TARGET_HOME/GoogleDrive/.nomedia" "$TARGET_HOME/DriveUnimar/.trackerignore" "$TARGET_HOME/DriveUnimar/.nomedia" 2>/dev/null || true
+find "$TARGET_HOME/.config/systemd/user" -maxdepth 2 -path '*.wants/*' -type f -delete 2>/dev/null || true
 rm -f "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-googledrive.service" "$TARGET_HOME/.config/systemd/user/default.target.wants/rclone-driveunimar.service" "$TARGET_HOME/.config/systemd/user/graphical-session.target.wants/gpu-screen-recorder-replay.service" 2>/dev/null || true
 systemctl --user daemon-reload 2>/dev/null || true
-systemctl --user enable --now syncthing.service leis-sync.timer 2>/dev/null || true
+systemctl --user enable --now syncthing.service leis-sync.timer backup-dotfiles.timer clean-user-cache.timer clean-old-extensions.timer conky.service 2>/dev/null || true
+systemctl --user enable gamemoded.service 2>/dev/null || true
 if command -v gpu-screen-recorder >/dev/null 2>&1 && [ -f "$TARGET_HOME/.config/systemd/user/gpu-screen-recorder-replay.service" ]; then
     systemctl --user enable --now gpu-screen-recorder-replay.service 2>/dev/null || true
     systemctl --user restart gpu-screen-recorder-replay.service 2>/dev/null || true
