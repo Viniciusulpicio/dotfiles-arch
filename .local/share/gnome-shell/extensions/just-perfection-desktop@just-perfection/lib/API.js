@@ -441,6 +441,9 @@ export class API
         if (panelBox.get_parent() === this._main.layoutManager.uiGroup) {
             this._main.layoutManager.removeChrome(panelBox);
             this._main.layoutManager.overviewGroup.insert_child_at_index(panelBox, 0);
+            if (this.#shellVersion >= 51) {
+                this._main.overview._overview.controls.reactive = false;
+            }
         }
 
         panelBox.translation_y = (mode === PANEL_HIDE_MODE.DESKTOP) ? 0 : panelHeight * direction;
@@ -691,17 +694,21 @@ export class API
         let searchEntry = this._main.overview.searchEntry;
         let searchEntryParent = searchEntry.get_parent();
 
+        searchEntryParent.height = 0;
+        searchEntry.opacity = 0;
+        searchEntry.show();
+
         searchEntryParent.ease({
             height: searchEntry.height,
             opacity: 255,
             mode: this._clutter.AnimationMode.EASE,
-            duration: 110,
-            onComplete: () => {
+            duration: 90,
+            onStopped: () => {
                 searchEntryParent.height = -1;
                 searchEntry.ease({
                     opacity: 255,
                     mode: this._clutter.AnimationMode.EASE,
-                    duration: 700,
+                    duration: 300,
                 });
             },
         });
@@ -726,20 +733,8 @@ export class API
         this.UIStyleClassAdd(this.#getAPIClassname('no-search'));
 
         let searchEntry = this._main.overview.searchEntry;
-        let searchEntryParent = searchEntry.get_parent();
 
-        searchEntry.ease({
-            opacity: 0,
-            mode: this._clutter.AnimationMode.EASE,
-            duration: 50,
-        });
-
-        searchEntryParent.ease({
-            height: 0,
-            opacity: 0,
-            mode: this._clutter.AnimationMode.EASE,
-            duration: 120,
-        });
+        searchEntry.hide();
 
         if (!fake) {
             this._searchEntryVisibility = false;
@@ -1013,8 +1008,8 @@ export class API
         }
 
         ThumbnailsBoxProto._init = function(...params) {
-            this._maxThumbnailScale = size;
             this._initOld(...params);
+            this._maxThumbnailScale = size;
         };
     }
 

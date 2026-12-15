@@ -1,0 +1,33 @@
+<!-- Run this when edited: `glib-compile-schemas .` -->
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.libpanel" path="/org/gnome/shell/extensions/libpanel/">
+    <!--
+      This is a mapping of panel ID to a monitor ID (as defined by dash-to-panel, with 'default' for gnome when dash-to-panel is disabled) and a x,y position in the grid
+    --> 
+    <key name="layout" type="a{s(sii)}">
+      <default>{}</default>
+    </key>
+    <key name="dnd-enabled" type="b">
+      <default>true</default>
+    </key>
+    <key name="padding-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="padding" type="i">
+      <default>18</default>
+    </key>
+    <key name="row-spacing-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="row-spacing" type="i">
+      <default>12</default>
+    </key>
+    <key name="column-spacing-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="column-spacing" type="i">
+      <default>12</default>
+    </key>
+  </schema>
+</schemalist>

@@ -1,22 +1,14 @@
 <?xml version="1.0"?>
 <application-state>
   <context id="">
-    <application id="org.remmina.Remmina.desktop" score="1" last-seen="1795563686"/>
-    <application id="toys.linux.LinuxToys.desktop" score="0" last-seen="1795459715"/>
-    <application id="abiword.desktop" score="0" last-seen="1795134759"/>
-    <application id="google-chrome.desktop" score="13987.876953125" last-seen="1795636040"/>
-    <application id="org.gnome.gitlab.somas.Apostrophe.desktop" score="8" last-seen="1795455512"/>
-    <application id="org.gnome.Loupe.desktop" score="0" last-seen="1795459861"/>
-    <application id="logisim.desktop" score="257" last-seen="1795635911"/>
-    <application id="org.gnome.Showtime.desktop" score="121" last-seen="1795459841"/>
-    <application id="org.gnome.TextEditor.desktop" score="71" last-seen="1795459819"/>
-    <application id="org.gnome.Papers.desktop" score="2597.90625" last-seen="1795636041"/>
-    <application id="constructor-virtual-circuitos.desktop" score="0" last-seen="1794962701"/>
-    <application id="org.gnome.Nautilus.desktop" score="353.81640625" last-seen="1795622585"/>
-    <application id="org.gnome.Console.desktop" score="24695.193359375" last-seen="1795634838"/>
-    <application id="com.microsoft.VSCode.desktop" score="61" last-seen="1795621709"/>
-    <application id="org.gnome.Terminal.desktop" score="1" last-seen="1795455142"/>
-    <application id="com.github.johnfactotum.Foliate.desktop" score="0" last-seen="1795455230"/>
-    <application id="org.gnome.DiskUtility.desktop" score="4" last-seen="1795134868"/>
+    <application id="obsidian.desktop" score="10" last-seen="1797344360"/>
+    <application id="org.gnome.Nautilus.desktop" score="4.5" last-seen="1797344437"/>
+    <application id="abiword.desktop" score="8.5" last-seen="1796999263"/>
+    <application id="google-chrome.desktop" score="12121.4384765625" last-seen="1797347024"/>
+    <application id="org.gnome.Console.desktop" score="13140.5966796875" last-seen="1797346878"/>
+    <application id="com.bilingify.readest.desktop" score="778.5" last-seen="1797277538"/>
+    <application id="org.gnome.Showtime.desktop" score="9" last-seen="1797003962"/>
+    <application id="heroic.desktop" score="9.5" last-seen="1796924227"/>
+    <application id="org.gnome.TextEditor.desktop" score="3.5" last-seen="1796999447"/>
   </context>
 </application-state>

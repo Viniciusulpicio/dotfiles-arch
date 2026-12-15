@@ -5,7 +5,6 @@ import GLib from "gi://GLib";
 import GObject from "gi://GObject";
 import Gtk from "gi://Gtk";
 import { gettext as _, ExtensionPreferences, } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
-import { get_settings, get_stack, rsplit, split } from "./libs/libpanel/utils.js";
 import { update_settings } from "./libs/preferences.js";
 import { get_pactl_path } from "./libs/utils.js";
 export default class QSAPPreferences extends ExtensionPreferences {
@@ -13,12 +12,7 @@ export default class QSAPPreferences extends ExtensionPreferences {
         const settings = this.getSettings();
         update_settings(settings);
         window.add(this.makeExtensionSettingsPage(settings));
-        // we remove the 'file://' and the filename at the end
-        const parent_folder = `/${
-        // biome-ignore lint/style/noNonNullAssertion: crashing if we don't have a stack seems reasonable
-        split(rsplit(get_stack()[0].file, "/", 1)[0], "/", 3)[3]}`;
-        const libpanel_settings = get_settings(`${parent_folder}/libs/libpanel/org.gnome.shell.extensions.libpanel.gschema.xml`);
-        window.add(this.makeLibpanelSettingsPage(libpanel_settings));
+        window.add(this.makeLibpanelSettingsPage(this.getSettings("org.gnome.shell.extensions.libpanel")));
     }
     makeExtensionSettingsPage(settings) {
         const page = new Adw.PreferencesPage({

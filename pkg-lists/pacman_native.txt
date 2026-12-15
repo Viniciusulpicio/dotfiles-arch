@@ -144,6 +144,7 @@ ntfs-3g
 nvidia-open-dkms
 nvidia-settings
 nvtop
+obsidian
 obs-studio
 ollama
 openssh
@@ -184,6 +185,7 @@ smartmontools
 snapshot
 sof-firmware
 solaar
+solanum
 sshpass
 steam
 stow

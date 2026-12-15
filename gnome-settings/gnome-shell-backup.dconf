@@ -117,7 +117,7 @@ toolkit-accessibility=false
 
 [desktop/notifications]
 application-children=['firefox', 'org-gnome-console', 'gnome-power-panel', 'discord', 'gnome-about-panel', 'org-gnome-tweaks', 'google-chrome', 'com-obsproject-studio', 'steam', 'org-gnome-nautilus', 'org-gnome-baobab', 'org-gnome-showtime', 'spotify', 'org-gnome-characters', 'org-gnome-software', 'heroic', 'org-manjaro-pamac-manager', 'gnome-datetime-panel', 'org-gnome-extensions', 'vesktop', 'antigravity', 'org-gnome-settings', 'org-gnome-shell-extensions-gsconnect', 'codeblocks', 'libreoffice-startcenter', 'libreoffice-calc', 'constructor-virtual-circuitos', 'xdg-desktop-portal-gnome', 'code', 'com-mattjakeman-extensionmanager', 'org-gnome-goa-daemon', 'gnome-printers-panel', 'com-microsoft-vscode', 'recomplauncher', 'com-bilingify-readest']
-show-banners=false
+show-banners=true
 show-in-lock-screen=false
 
 [desktop/notifications/application/antigravity]
@@ -389,7 +389,7 @@ last-folder-path='/run/media/vinicius/Ventoy/ISOs'
 
 [settings-daemon/plugins/color]
 night-light-enabled=false
-night-light-last-coordinates=(-22.217600000000001, -49.948700000000002)
+night-light-last-coordinates=(-22.213899999999999, -49.945799999999998)
 night-light-schedule-automatic=false
 
 [settings-daemon/plugins/housekeeping]
@@ -458,9 +458,9 @@ command-history=['sudo pacman -Syu', 'gnome-terminal', 'kgx', 'Alt + F2 → r �
 disable-extension-version-validation=true
 disable-user-extensions=false
 disabled-extensions=['apps-menu@gnome-shell-extensions.gcampax.github.com', 'argos@pew.worldwidemann.com', 'blur-my-shell@aunetx', 'logomenu@aryan_k', 'window-list@gnome-shell-extensions.gcampax.github.com', 'drive-menu@gnome-shell-extensions.gcampax.github.com', 'places-menu@gnome-shell-extensions.gcampax.github.com', 'native-window-placement@gnome-shell-extensions.gcampax.github.com', 'launch-new-instance@gnome-shell-extensions.gcampax.github.com', 'monitor-brightness-volume@ailin.nemui', 'screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com', 'KeepAwake@jepfa.de', 'display-brightness-ddcutil@themightydeity.github.com', 'dash-to-dock@micxgx.gmail.com', 'Vitals@CoreCoding.com', 'tiling-assistant@leleat-on-github']
-enabled-extensions=['add-to-desktop@tommimon.github.com', 'appindicatorsupport@rgcjonas.gmail.com', 'auto-move-windows@gnome-shell-extensions.gcampax.github.com', 'caffeine@patapon.info', 'clipboard-history@alexsaveau.dev', 'dash2dock-lite@icedman.github.com', 'gsconnect@andyholmes.github.io', 'just-perfection-desktop@just-perfection', 'light-style@gnome-shell-extensions.gcampax.github.com', 'pip-on-top@rafostar.github.com', 'quick-settings-audio-panel@rayzeq.github.io', 'search-light@icedman.github.com', 'status-icons@gnome-shell-extensions.gcampax.github.com', 'system-monitor@gnome-shell-extensions.gcampax.github.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'windowsNavigator@gnome-shell-extensions.gcampax.github.com', 'workspace-indicator@gnome-shell-extensions.gcampax.github.com', 'pop-shell@system76.com', 'mediacontrols@cliffniff.github.com', 'arch-update@RaphaelRochet']
+enabled-extensions=['add-to-desktop@tommimon.github.com', 'appindicatorsupport@rgcjonas.gmail.com', 'auto-move-windows@gnome-shell-extensions.gcampax.github.com', 'caffeine@patapon.info', 'clipboard-history@alexsaveau.dev', 'dash2dock-lite@icedman.github.com', 'gsconnect@andyholmes.github.io', 'just-perfection-desktop@just-perfection', 'light-style@gnome-shell-extensions.gcampax.github.com', 'pip-on-top@rafostar.github.com', 'quick-settings-audio-panel@rayzeq.github.io', 'search-light@icedman.github.com', 'status-icons@gnome-shell-extensions.gcampax.github.com', 'system-monitor@gnome-shell-extensions.gcampax.github.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'windowsNavigator@gnome-shell-extensions.gcampax.github.com', 'workspace-indicator@gnome-shell-extensions.gcampax.github.com', 'pop-shell@system76.com', 'mediacontrols@cliffniff.github.com', 'arch-update@RaphaelRochet', 'solanum-on-top@vinicius']
 favorite-apps=['google-chrome.desktop', 'spotify.desktop', 'code.desktop', 'mysql-workbench.desktop', 'postman.desktop', 'org.gnome.Console.desktop', 'notion.desktop', 'system-tray.desktop']
-last-selected-power-profile='performance'
+last-selected-power-profile='power-saver'
 welcome-dialog-last-shown-version='49.1'
 
 [shell/extensions/KeepAwake@jepfa.de]
@@ -609,18 +609,10 @@ show-value-label=false
 step-change-keyboard=1.0
 
 [shell/extensions/gsconnect]
-devices=['3ece46ec3872458487f43667ac96daf2']
+devices=@as []
 enabled=false
 missing-openssl=false
 name='archlinux'
-
-[shell/extensions/gsconnect/device/3ece46ec3872458487f43667ac96daf2]
-incoming-capabilities=['kdeconnect.battery', 'kdeconnect.clipboard', 'kdeconnect.clipboard.connect', 'kdeconnect.contacts.request_all_uids_timestamps', 'kdeconnect.contacts.request_vcards_by_uid', 'kdeconnect.findmyphone.request', 'kdeconnect.mousepad.keyboardstate', 'kdeconnect.mousepad.request', 'kdeconnect.mpris', 'kdeconnect.mpris.request', 'kdeconnect.notification', 'kdeconnect.notification.action', 'kdeconnect.notification.reply', 'kdeconnect.notification.request', 'kdeconnect.ping', 'kdeconnect.runcommand', 'kdeconnect.runcommand.output', 'kdeconnect.sftp.request', 'kdeconnect.share.request', 'kdeconnect.share.request.update', 'kdeconnect.shareinputdevices.request', 'kdeconnect.sms.request', 'kdeconnect.sms.request_attachment', 'kdeconnect.sms.request_conversation', 'kdeconnect.sms.request_conversations', 'kdeconnect.systemvolume', 'kdeconnect.telephony.request_mute']
-last-connection='lan://10.1.73.145:1716'
-name='Galaxy S23 Ultra'
-outgoing-capabilities=['kdeconnect.battery', 'kdeconnect.clipboard', 'kdeconnect.clipboard.connect', 'kdeconnect.connectivity_report', 'kdeconnect.contacts.response_uids_timestamps', 'kdeconnect.contacts.response_vcards', 'kdeconnect.digitizer', 'kdeconnect.digitizer.session', 'kdeconnect.findmyphone.request', 'kdeconnect.mousepad.echo', 'kdeconnect.mousepad.keyboardstate', 'kdeconnect.mousepad.request', 'kdeconnect.mpris', 'kdeconnect.mpris.request', 'kdeconnect.notification', 'kdeconnect.notification.request', 'kdeconnect.ping', 'kdeconnect.presenter', 'kdeconnect.runcommand.request', 'kdeconnect.sftp', 'kdeconnect.share.request', 'kdeconnect.shareinputdevices', 'kdeconnect.sms.attachment_file', 'kdeconnect.sms.messages', 'kdeconnect.systemvolume.request', 'kdeconnect.telephony']
-supported-plugins=['battery', 'clipboard', 'connectivity_report', 'contacts', 'findmyphone', 'mousepad', 'mpris', 'notification', 'ping', 'presenter', 'runcommand', 'sftp', 'share', 'sms', 'systemvolume', 'telephony']
-type='phone'
 
 [shell/extensions/gsconnect/preferences]
 window-maximized=false
@@ -631,7 +623,7 @@ support-notifier-showed-version=36
 support-notifier-type=0
 
 [shell/extensions/libpanel]
-layout={'gnome-shell/main:primary': ('primary', 0, 0), 'pop-shell@system76.com/main': ('primary', 0, 2), 'quick-settings-audio-panel@rayzeq.github.io/main': ('primary', 0, 1)}
+layout={'pop-shell@system76.com/main': ('primary', 0, 2), 'quick-settings-audio-panel@rayzeq.github.io/main': ('primary', 0, 1), 'gnome-shell/main:primary': ('primary', 0, 0)}
 
 [shell/extensions/mediacontrols]
 colored-player-icon=true
@@ -754,9 +746,9 @@ locations=[<(uint32 2, <('São Paulo', 'SBMT', true, [(-0.41044326824509736, -0.
 locations=@av []
 
 [software]
-check-timestamp=int64 1796921574
+check-timestamp=int64 1797259806
 first-run=false
-flatpak-purge-timestamp=int64 1796831057
+flatpak-purge-timestamp=int64 1797350292
 
 [system/location]
 enabled=true

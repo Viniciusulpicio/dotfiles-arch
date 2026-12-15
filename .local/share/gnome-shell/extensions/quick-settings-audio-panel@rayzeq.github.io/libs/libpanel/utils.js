@@ -1,4 +1,3 @@
-import Gio from "gi://Gio";
 import GObject from "gi://GObject";
 export function registerClass(options_or_class, cls) {
     let actual_options;
@@ -25,14 +24,14 @@ export function registerClass(options_or_class, cls) {
     return GObject.registerClass(actual_options, actual_cls);
 }
 /** Python-like split */
-export function split(string, sep, maxsplit) {
+function split(string, sep, maxsplit) {
     const splitted = string.split(sep);
     return maxsplit
         ? splitted.slice(0, maxsplit).concat([splitted.slice(maxsplit).join(sep)])
         : splitted;
 }
 /** Python-like rsplit */
-export function rsplit(string, sep, maxsplit) {
+function rsplit(string, sep, maxsplit) {
     const splitted = string.split(sep);
     return maxsplit
         ? [splitted.slice(0, -maxsplit).join(sep)].concat(splitted.slice(-maxsplit))
@@ -51,7 +50,7 @@ export function array_remove(array, item) {
 export function array_insert(array, index, ...items) {
     array.splice(index, 0, ...items);
 }
-export function get_stack() {
+function get_stack() {
     return new Error().stack
         ?.split("\n")
         .slice(1)
@@ -89,13 +88,4 @@ export function set_style_value(widget, name, value) {
     if (value !== null)
         style.push({ name, value });
     widget.style = style.map(({ name, value }) => `${name}: ${value}`).join(";");
-}
-export function get_settings(path) {
-    const [parent_path, file] = rsplit(path, "/", 1);
-    const id = rsplit(file, ".", 2)[0];
-    const source = Gio.SettingsSchemaSource.new_from_directory(parent_path, Gio.SettingsSchemaSource.get_default(), false);
-    const schema = source.lookup(id, true);
-    if (schema === null)
-        throw new Error(`Could not find settings schema: ${path}`);
-    return new Gio.Settings({ settings_schema: schema });
 }

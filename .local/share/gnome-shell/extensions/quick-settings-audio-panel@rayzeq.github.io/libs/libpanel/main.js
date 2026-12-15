@@ -6,7 +6,7 @@ import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import { QuickSettingsMenu, } from "resource:///org/gnome/shell/ui/quickSettings.js";
 import PanelGridMenu from "./menu.js";
 import Panel from "./panel.js";
-import { current_extension_uuid, get_settings, rsplit, split } from "./utils.js";
+import { current_extension_uuid } from "./utils.js";
 export { Panel };
 export const VERSION = 2;
 // Patching the default menu to have the exact same API as the one from `Panel`.
@@ -55,7 +55,7 @@ export class LibPanel extends EventEmitter {
     static get enabled() {
         return LibPanel.enablers.length !== 0;
     }
-    static async enable() {
+    static async enable(settings) {
         const uuid = current_extension_uuid();
         if (!uuid) {
             console.error("[LibPanel] libpanel wasn't directly enabled from extension code. It will not be enabled.");
@@ -64,7 +64,7 @@ export class LibPanel extends EventEmitter {
         let instance = LibPanel.get_instance();
         // DO NOT TRUST THE WARNING: typescript still doesn't support async constructors after 7 years..., nor does it support @ts-expect-warning
         if (!instance)
-            instance = Main.panel._libpanel = await new LibPanel();
+            instance = Main.panel._libpanel = await new LibPanel(settings);
         if (instance.VERSION !== VERSION)
             console.warn(`[LibPanel] ${current_extension_uuid()} depends on libpanel ${VERSION} but libpanel ${instance.VERSION} is loaded`);
         if (instance.enablers.indexOf(uuid) < 0)
@@ -144,12 +144,11 @@ export class LibPanel extends EventEmitter {
     grids;
     dash_to_panel;
     dash_to_panel_settings;
-    constructor() {
+    constructor(settings) {
         super();
+        this.settings = settings;
         this.enablers = [];
         this.injection_manager = new InjectionManager();
-        const this_path = `/${split(rsplit(import.meta.url, "/", 1)[0], "/", 3)[3]}`;
-        this.settings = get_settings(`${this_path}/org.gnome.shell.extensions.libpanel.gschema.xml`);
         this.injection_manager.overrideMethod(
         // biome-ignore lint/style/noNonNullAssertion: this should always be set
         Main.panel.statusArea.quickSettings.constructor.prototype, "_setupIndicators", wrapped => function () {
@@ -313,8 +312,11 @@ export class LibPanel extends EventEmitter {
         // there should be only one id, but let's be careful
         for (const id of old_menu._signalConnectionsByName?.["open-state-changed"] || [])
             old_menu.disconnect(id);
-        // let's hope there wasn't any other action
-        old_menu.actor.clear_actions();
+        // only remove the key controller added by `setMenu`: the menu actor also holds actions we
+        // don't own (e.g. the controller `St.FocusManager` adds to focus groups), and freeing those
+        // makes the shell crash when the actor is destroyed
+        // @ts-expect-error: private property of `PanelMenuButton`
+        old_menu.actor.remove_action(quick_settings._keyController);
         Main.layoutManager.uiGroup.remove_child(old_menu.actor);
         // undo changes done by `QuickSettingsMenu`
         Main.layoutManager.disconnect_object(old_menu);

@@ -7,11 +7,11 @@ import Pango from "gi://Pango";
 import St from "gi://St";
 import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
-import { MprisSource } from "resource:///org/gnome/shell/ui/mpris.js";
 import { Ornament, PopupBaseMenuItem, PopupImageMenuItem, PopupMenuItem, PopupMenuSection, } from "resource:///org/gnome/shell/ui/popupMenu.js";
 import { QuickMenuToggle, QuickSlider, QuickToggle, } from "resource:///org/gnome/shell/ui/quickSettings.js";
 import * as Volume from "resource:///org/gnome/shell/ui/status/volume.js";
 import { get_pactl_path, spawn, wait_property } from "./utils.js";
+import { create_stream_watcher } from "./wireplumber.js";
 const { MixerSinkInput, MixerSink } = Gvc;
 // `_volumeOutput` is set in an async function, so we need to ensure that it's currently defined
 const OutputStreamSlider = (await wait_property(Main.panel.statusArea.quickSettings, "_volumeOutput"))._output.constructor;
@@ -213,6 +213,7 @@ const SinkVolumeSlider = GObject.registerClass(class SinkVolumeSlider extends St
         }
         if (this._change_button_update_handler_id)
             this._control.disconnect(this._change_button_update_handler_id);
+        this.menu.destroy();
         super.destroy();
     }
 });
@@ -311,6 +312,8 @@ export const BalanceSlider = GObject.registerClass(class BalanceSlider extends Q
     }
     destroy() {
         this._control.disconnect(this._default_sink_changed_signal);
+        this.menu.destroy();
+        super.destroy();
     }
 });
 export const AudioProfileSwitcher = GObject.registerClass(class AudioProfileSwitcher extends QuickMenuToggle {
@@ -390,6 +393,8 @@ export const AudioProfileSwitcher = GObject.registerClass(class AudioProfileSwit
         this._settings.disconnect_object(this.menu);
         this._mixer_control.disconnect(this._active_output_update_signal);
         this._settings.disconnect(this._autohide_changed_signal);
+        this.menu.destroy();
+        super.destroy();
     }
 });
 class ApplicationsMixerManager {
@@ -404,6 +409,7 @@ class ApplicationsMixerManager {
     _filter_mode;
     _filters;
     _combine_streams;
+    _stream_watcher;
     _sa_event_id;
     _sr_event_id;
     on_slider_added;
@@ -419,6 +425,7 @@ class ApplicationsMixerManager {
         this._filter_mode = filter_mode;
         this._filters = filters.map(f => new RegExp(f));
         this._combine_streams = combine_streams;
+        this._stream_watcher = create_stream_watcher();
         this._sa_event_id = this._mixer_control.connect("stream-added", this._stream_added.bind(this));
         this._sr_event_id = this._mixer_control.connect("stream-removed", this._stream_removed.bind(this));
         for (const stream of this._mixer_control.get_streams()) {
@@ -487,7 +494,7 @@ class ApplicationsMixerManager {
     _add_stream(stream, client) {
         if (this._sliders.has(stream.id))
             return;
-        const slider = new ApplicationVolumeSlider(this._mixer_control, stream, this._settings);
+        const slider = new ApplicationVolumeSlider(this._mixer_control, stream, this._settings, this._stream_watcher);
         this._sliders.set(stream.id, slider);
         if (client !== undefined)
             this._client_sliders.set(client, slider);
@@ -526,6 +533,7 @@ class ApplicationsMixerManager {
         this._sliders.clear();
         this._client_sliders.clear();
         this._pending_streams.clear();
+        this._stream_watcher?.destroy();
         this._mixer_control.disconnect(this._sa_event_id);
         this._mixer_control.disconnect(this._sr_event_id);
     }
@@ -611,6 +619,7 @@ export const ApplicationsMixerToggle = GObject.registerClass(class ApplicationsM
         this._slider_manager.destroy();
         this.menu.disconnect(this._mosc_signal);
         Main.sessionMode.disconnect(this._sm_updated_signal);
+        this.menu.destroy();
         super.destroy();
     }
 });
@@ -622,13 +631,16 @@ const ApplicationVolumeSlider = GObject.registerClass(class ApplicationVolumeSli
     _streams;
     _stream_signal_ids;
     _syncing_streams;
-    constructor(control, stream, settings) {
+    _stream_watcher;
+    constructor(control, stream, settings, stream_watcher) {
         super(control);
         this._settings = settings;
+        this._stream_watcher = stream_watcher;
         this._streams = new Map([[stream.id, stream]]);
         this._stream_signal_ids = new Map();
         this._syncing_streams = false;
         this.menu.setHeader("audio-headphones-symbolic", _("Output Device"));
+        this.connect("destroy", () => this.menu.destroy());
         this._pactl_path_changed_id = settings.connect("changed::pactl-path", () => {
             this._pactl_path = get_pactl_path(settings)[0];
         });
@@ -636,6 +648,8 @@ const ApplicationVolumeSlider = GObject.registerClass(class ApplicationVolumeSli
         this._pactl_path = get_pactl_path(settings)[0];
         if (this._pactl_path) {
             this._control.connect_object("output-added", (_control, id) => this._addDevice(id), "output-removed", (_control, id) => this._removeDevice(id), "active-output-update", (_control, _id) => this._checkUsedSink(), this);
+            this.menu.connect("open-state-changed", () => this._checkUsedSink());
+            this._stream_watcher?.object_manager.connect_object("objects-changed", () => this._checkUsedSink(), this);
             // unfortunately we don't have any signal to know that the active device changed
             //stream.connect('', () => this._setActiveDevice());
             for (const sink of control.get_sinks()) {
@@ -651,10 +665,6 @@ const ApplicationVolumeSlider = GObject.registerClass(class ApplicationVolumeSli
         this.stream = stream;
         // And this one need to be after this.stream assignment.
         this._icon.fallback_icon_name = stream.icon_name;
-        if (this._pactl_path &&
-            this._settings.get_boolean("applications-volume-sliders-allow-automatic-pactl")) {
-            this._checkUsedSink();
-        }
         this._iconButton.y_expand = false;
         this._iconButton.y_align = Clutter.ActorAlign.CENTER;
         const box = this.child;
@@ -691,6 +701,9 @@ const ApplicationVolumeSlider = GObject.registerClass(class ApplicationVolumeSli
         const n_desc_handler_id = stream.connect("notify::description", stream => this._update_label(stream));
         this.connect("destroy", () => stream.disconnect(n_desc_handler_id));
         this._update_label(stream);
+        if (stream.name?.startsWith("Chromium")) {
+            this._stream_watcher?.object_manager.connect_object("objects-changed", () => this._update_label(this.stream), this);
+        }
         vbox.add_child(this._label);
         vbox.add_child(hbox);
         this._watch_stream(stream);
@@ -751,7 +764,13 @@ const ApplicationVolumeSlider = GObject.registerClass(class ApplicationVolumeSli
         const { name, description } = stream;
         const label = name === null || name === description ? description : `${name} - ${description}`;
         this._label.text = this._streams.size > 1 ? `${label} (${this._streams.size})` : label;
-        if (name &&
+        if (name && name.startsWith("Chromium") && this._stream_watcher?.available) {
+            const binary_name = this._stream_watcher.get_stream_property(this.stream.index, "application.process.binary");
+            if (binary_name && binary_name !== "chromium-browser") {
+                this._label.text = `${binary_name} - ${description}`;
+            }
+        }
+        else if (name &&
             name.startsWith("Chromium") &&
             this._pactl_path &&
             this._settings.get_boolean("applications-volume-sliders-allow-automatic-pactl")) {
@@ -767,19 +786,31 @@ const ApplicationVolumeSlider = GObject.registerClass(class ApplicationVolumeSli
         }
     }
     _checkUsedSink() {
+        if (!this.menu.isOpen)
+            return;
+        if (this._stream_watcher?.available) {
+            const sink_index = this._stream_watcher.get_sink_index(this.stream.index);
+            if (sink_index !== null)
+                this._setActiveSink(sink_index);
+            return;
+        }
+        if (!this._settings.get_boolean("applications-volume-sliders-allow-automatic-pactl"))
+            return;
         spawn([this._pactl_path, "-f", "json", "list", "sink-inputs"]).then(stdout_str => {
             const stdout = JSON.parse(stdout_str);
             for (const sink_input of stdout) {
                 if (sink_input.index === this.stream.index) {
-                    const sink_id = this._control
-                        .lookup_device_from_stream(this._control.get_sinks().find(s => s.index === sink_input.sink))
-                        ?.get_id();
-                    if (sink_id) {
-                        this._setActiveDevice(sink_id);
-                    }
+                    this._setActiveSink(sink_input.sink);
                 }
             }
         });
+    }
+    _setActiveSink(sink_index) {
+        const sink = this._control.get_sinks().find(s => s.index === sink_index);
+        const sink_id = sink && this._control.lookup_device_from_stream(sink)?.get_id();
+        if (sink_id) {
+            this._setActiveDevice(sink_id);
+        }
     }
     _addDevice(id) {
         if (this._deviceItems.has(id))
@@ -827,14 +858,14 @@ export const MprisList = GObject.registerClass(class MprisList extends St.BoxLay
     static MediaMessage = GObject.type_from_name("Gjs_ui_messageList_MediaMessage");
     source;
     messages;
-    constructor() {
+    constructor(source) {
         super({
             orientation: Clutter.Orientation.VERTICAL,
             style: "spacing: 12px;",
             visible: false,
         });
         this.messages = new Map();
-        this.source = new MprisSource();
+        this.source = source;
         this.source.connect_object("player-added", (_, player) => this._add_player(player), "player-removed", (_, player) => this._remove_player(player), this);
         this.source.players.forEach(player => {
             this._add_player(player);
@@ -851,7 +882,7 @@ export const MprisList = GObject.registerClass(class MprisList extends St.BoxLay
     _remove_player(player) {
         const message = this.messages.get(player);
         if (message) {
-            this.remove_child(message);
+            message.destroy();
             this.messages.delete(player);
             if (this.messages.size === 0)
                 this.visible = false;

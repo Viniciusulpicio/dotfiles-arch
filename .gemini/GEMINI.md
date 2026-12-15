@@ -31,3 +31,10 @@ Eliminate AI-slop patterns in all prose and edits:
 2. When creating or rendering a video or animation, always read and apply `hyperframes` (`~/.gemini/config/skills/hyperframes/SKILL.md`).
 
 
+## Memory (Obsidian vault)
+
+The user's long-term memory lives in `/home/vinicius/Memoria-IA/` (an Obsidian vault the user edits by hand). `regras.md` there is a symlink to this file.
+
+1. Read only the note that matches the topic: `perfil.md` (personal context, studies, preferences), `projetos.md` (projects, paths, status), `stack.md` (system, tools, conventions). Never load every note by default.
+2. Treat the vault as the source of truth; if a note contradicts what you see, ask which is right.
+3. Write, edit, or delete memory only when the user asks or confirms in chat. Keep entries short, one fact per line, and remove outdated items instead of piling up history.

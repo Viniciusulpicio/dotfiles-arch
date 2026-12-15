@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Relógios
+X-XDP-Autostart=org.gnome.clocks
+Exec=gnome-clocks --gapplication-service

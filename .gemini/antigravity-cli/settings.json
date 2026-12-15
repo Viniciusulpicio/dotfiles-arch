@@ -1,5 +1,5 @@
 {
-  "model": "Gemini 3.8 Flash (Medium)",
+  "model": "Claude Opus 5.5 (High)",
   "permissions": {
     "allow": [
       "read_file(*)",
@@ -41,7 +41,8 @@
     "/home/vinicius/temp/poo-php/assistencia_tecnica",
     "/home/vinicius/temp/ocarina",
     "/home/vinicius/temp/graduacao-bcc/termo-02/poo-php/lista_final_2213125",
-    "/home/vinicius/temp/graduacao-bcc/termo-02/sistemas-digitais/trabalho-p2"
+    "/home/vinicius/temp/graduacao-bcc/termo-02/sistemas-digitais/trabalho-p2",
+    "/home/vinicius/Downloads/averiguacao-20261210T182607Z-1-001"
   ],
   "verbosity": "high"
 }

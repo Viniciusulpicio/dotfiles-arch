@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=RecompLauncher
+Exec="/usr/bin/recomplauncher" %u
+Terminal=false
+MimeType=x-scheme-handler/recomplauncher
+NoDisplay=true

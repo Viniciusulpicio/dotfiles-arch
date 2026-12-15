@@ -1,1 +1,2 @@
+com.bilingify.readest
 org.telegram.desktop
